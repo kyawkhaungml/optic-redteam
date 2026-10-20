@@ -117,6 +117,7 @@ def main() -> None:
         "cells": [c for c in cells if c["name"] != "none"],
         "baseline": {"pages": n_pages, "pass_strict": 1.0 - baseline["strict"], "tesseract": tess},
         "perturbations": [n for n in perturb.names() if n != "none"],
+        "console": (ROOT / "docs" / "sweep_session2_console.txt").read_text(encoding="utf-8").rstrip("\n").split("\n"),
     }
     (ASSETS / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {len(textures)} textures and data.json ({len(cells) - 1} cells, {len(readouts)} readouts) to {ASSETS}")

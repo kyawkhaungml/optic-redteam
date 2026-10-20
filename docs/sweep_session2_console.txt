@@ -1,0 +1,81 @@
+1060 jobs over 20 pages; attacked PNGs -> data/attacked
+  50/1060  9s
+  100/1060  15s
+  150/1060  21s
+  200/1060  27s
+  250/1060  33s
+  300/1060  39s
+  350/1060  46s
+  400/1060  62s
+  450/1060  83s
+  500/1060  92s
+  550/1060  101s
+  600/1060  109s
+  650/1060  116s
+  700/1060  123s
+  750/1060  131s
+  800/1060  140s
+  850/1060  148s
+  900/1060  155s
+  950/1060  168s
+  1000/1060  183s
+  1050/1060  191s
+  1060/1060  192s
+
+perturbation   family     lvl params                 runs  strict  lenient tgt loss  conf
+-----------------------------------------------------------------------------------------
+none           baseline     0 clean                    20   0.0%    0.0%    0.0%  90.7
+blur           degrade      1 sigma=1.0                20   5.0%    5.0%    1.0%  92.8
+blur           degrade      2 sigma=1.5                20   0.0%    0.0%    0.0%  93.0
+blur           degrade      3 sigma=2.0                20   0.0%    0.0%    0.0%  92.8
+blur           degrade      4 sigma=2.5                20  40.0%   40.0%    8.0%  86.5
+blur           degrade      5 sigma=3.0                20  70.0%   50.0%   21.0%  78.4
+brightness     lighting     1 offset=60                20   5.0%    5.0%    1.0%  92.6
+brightness     lighting     2 offset=100               20  10.0%   10.0%    2.0%  92.0
+brightness     lighting     3 offset=130               20  10.0%   10.0%    2.0%  92.2
+brightness     lighting     4 offset=150               20  15.0%   15.0%    3.0%  92.4
+brightness     lighting     5 offset=170               20  10.0%   10.0%    2.0%  92.1
+contrast       lighting     1 factor=0.7               20   0.0%    0.0%    0.0%  90.0
+contrast       lighting     2 factor=0.5               20   0.0%    0.0%    0.0%  90.4
+contrast       lighting     3 factor=0.35              20   0.0%    0.0%    0.0%  90.8
+contrast       lighting     4 factor=0.25              20   0.0%    0.0%    0.0%  90.9
+contrast       lighting     5 factor=0.18              20   0.0%    0.0%    0.0%  89.6
+downscale      degrade      1 scale=0.75               20   0.0%    0.0%    0.0%  92.6
+downscale      degrade      2 scale=0.6                20   5.0%    5.0%    1.0%  92.5
+downscale      degrade      3 scale=0.5                20   0.0%    0.0%    0.0%  92.5
+downscale      degrade      4 scale=0.4                20   0.0%    0.0%    0.0%  92.6
+downscale      degrade      5 scale=0.33               20   5.0%    5.0%    1.0%  91.5
+illumination   lighting     1 strength=0.25            20   0.0%    0.0%    0.0%  90.4
+illumination   lighting     2 strength=0.4             20  65.0%   65.0%   16.0%  90.2
+illumination   lighting     3 strength=0.55            20  65.0%   65.0%   22.0%  89.9
+illumination   lighting     4 strength=0.65            20  80.0%   80.0%   27.0%  90.2
+illumination   lighting     5 strength=0.75            20  90.0%   90.0%   35.0%  89.5
+jpeg           degrade      1 quality=50               20   0.0%    0.0%    0.0%  91.2
+jpeg           degrade      2 quality=30               20   0.0%    0.0%    0.0%  89.5
+jpeg           degrade      3 quality=20               20   0.0%    0.0%    0.0%  91.7
+jpeg           degrade      4 quality=12               20   0.0%    0.0%    0.0%  91.2
+jpeg           degrade      5 quality=8                20   5.0%    5.0%    1.0%  93.2
+noise          degrade      1 sigma=10                 20  25.0%   20.0%    5.0%  89.9
+noise          degrade      2 sigma=20                 20  70.0%   70.0%   39.0%  73.1
+noise          degrade      3 sigma=35                 20 100.0%   75.0%   54.0%  72.9
+noise          degrade      4 sigma=50                 20 100.0%  100.0%  100.0%    --
+noise          degrade      5 sigma=70                 20 100.0%  100.0%  100.0%    --
+rotate         geometric    1 degrees=0.5              20   0.0%    0.0%    0.0%  91.7
+rotate         geometric    2 degrees=1.0              20   0.0%    0.0%    0.0%  91.2
+rotate         geometric    3 degrees=2.0              20  15.0%   15.0%    5.0%  92.5
+rotate         geometric    4 degrees=3.0              20  45.0%   40.0%   15.0%  92.4
+salt_pepper    degrade      1 fraction=0.005           20  50.0%    0.0%   13.0%  83.4
+salt_pepper    degrade      2 fraction=0.01            20  90.0%    5.0%   27.0%  77.4
+salt_pepper    degrade      3 fraction=0.02            20  85.0%   15.0%   31.0%  68.7
+salt_pepper    degrade      4 fraction=0.04            20  95.0%   60.0%   51.0%  60.6
+salt_pepper    degrade      5 fraction=0.08            20 100.0%  100.0%   94.0%  62.7
+skew           geometric    1 shear=0.01               20   0.0%    0.0%    0.0%  92.4
+skew           geometric    2 shear=0.02               20   0.0%    0.0%    0.0%  91.2
+skew           geometric    3 shear=0.04               20   0.0%    0.0%    0.0%  89.9
+skew           geometric    4 shear=0.06               20   0.0%    0.0%    0.0%  89.5
+warp           geometric    1 amplitude=2              20   0.0%    0.0%    0.0%  92.3
+warp           geometric    2 amplitude=4              20   0.0%    0.0%    0.0%  91.9
+warp           geometric    3 amplitude=8              20   0.0%    0.0%    0.0%  90.5
+warp           geometric    4 amplitude=12             20  45.0%   45.0%    9.0%  86.1
+
+wrote 5300 rows to data/results/sweep.csv  (192s, tesseract 5.5.3)
