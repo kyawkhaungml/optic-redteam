@@ -63,6 +63,29 @@ def import_pdf_cmd(
     typer.echo(f"wrote {len(pages)} pages to {out}")
 
 
+@app.command("import-image")
+def import_image_cmd(
+    image: Path = typer.Argument(..., help="A PNG/JPEG of a page (screenshot or scan)."),
+    target: list[str] = typer.Option(..., "--target", "-t", help="Target string (repeatable)."),
+    kind: list[str] = typer.Option(None, "--kind", "-k", help="Kind label per target, same order (optional)."),
+    out: Path = typer.Option(Path("data/clean")),
+    page_id: str = typer.Option(None, help="Defaults to the image file stem."),
+) -> None:
+    """Import an existing page image; target boxes are located with Tesseract on the clean image."""
+    from .generate.image_import import import_image
+    from .generate.render import load_png, save_png
+
+    arr = load_png(image)
+    pid = page_id or image.stem.replace(" ", "_")
+    manifest = import_image(arr, target, page_id=pid, image_name=f"{pid}.png", kinds=kind or None, source_name=image.name)
+    out.mkdir(parents=True, exist_ok=True)
+    save_png(arr, out / manifest.image)
+    manifest.save(out / f"{pid}.json")
+    for t in manifest.targets:
+        typer.echo(f"  {t.id} [{t.kind}] {t.text!r} -> box {t.bbox.to_list()}")
+    typer.echo(f"wrote {out / manifest.image} and {pid}.json ({arr.shape[1]}x{arr.shape[0]} px)")
+
+
 @app.command()
 def baseline(
     pages: Path = typer.Option(Path("data/clean"), help="Directory of PNG + JSON pages."),

@@ -40,7 +40,8 @@ own threading disabled, so the same page always gives the same text.
    target strings, one per kind: part number, quantity with unit, date, code, phrase.
    A JSON manifest next to each PNG records every target and its pixel bounding box.
    `optic import-pdf our.pdf -t "45 N-m" -t "WO-2026-0413"` does the same for our own
-   PDFs, locating the targets in the text layer.
+   PDFs, locating the targets in the text layer. `optic import-image page.png -t ...`
+   imports a screenshot or scan, locating the targets with Tesseract on the clean image.
 2. **Perturb** (`perturb/`): each perturbation is a pure function
    `(image, params, seed) -> image` with documented intensity levels (DECISIONS D-15).
    Geometric: rotate, skew, warp. Degradation: blur, noise, salt-and-pepper, JPEG,
