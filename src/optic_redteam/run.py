@@ -17,7 +17,7 @@ from typing import Iterable, Iterator
 
 from . import __version__, perturb
 from .generate.render import load_png
-from .manifest import Manifest
+from .manifest import Manifest, Target
 from .ocr import run_tesseract, tesseract_version
 from .score import score_page
 
@@ -93,7 +93,16 @@ def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list
         from .generate.render import save_png
         out = Path(attacked_dir) / job.perturbation / f"i{job.intensity}"
         out.mkdir(parents=True, exist_ok=True)
-        save_png(attacked, out / f"{job.page_id}_s{job.seed}.png")
+        stem = f"{job.page_id}_s{job.seed}"
+        save_png(attacked, out / f"{stem}.png")
+        # the boxes as they are on the attacked page (moved by geometry, re-rendered by
+        # typographic perturbations), so the report can crop the right place
+        attacked_manifest = Manifest(
+            page_id=manifest.page_id, image=f"{stem}.png", width=attacked.shape[1], height=attacked.shape[0],
+            dpi=manifest.dpi, seed=job.seed, source={**manifest.source, "perturbation": job.perturbation, "intensity": job.intensity},
+            targets=[Target(id=t.id, text=t.text, kind=t.kind, bbox=b, tokens=[]) for t, b in zip(manifest.targets, boxes)],
+        )
+        attacked_manifest.save(out / f"{stem}.json")
 
     ocr = run_tesseract(attacked)
     score = score_page(ocr, manifest, boxes)

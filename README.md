@@ -9,6 +9,20 @@ sponsored by NIWC Pacific. Defensive research on documents we generate ourselves
 results feed a disagreement-based detector built next by the blue team, which reuses
 the perturbation library and the scorer unchanged.
 
+## Reproduce everything
+
+```
+brew install tesseract              # one-time; the only non-Python dependency
+make setup                          # venv on python3.13, installs `optic`
+make demo                           # generate 20 pages -> sweep at 2 levels -> report, about 4 minutes
+open data/results/report.md         # the results, with the contact sheet embedded
+```
+
+`make sweep && make report` runs every level (about 7 minutes) and writes the full table.
+Both are deterministic: the same seed and Tesseract build give byte-identical pages,
+attacked pages and CSV. The committed `docs/report.md` and `docs/contact_sheet.png` are the
+output of the full run on this laptop (Apple M-series, Tesseract 5.5.3).
+
 ## Quick start
 
 ```
@@ -51,7 +65,7 @@ own threading disabled, so the same page always gives the same text.
    apply to generated pages only). Overlay: background pattern, scanner streaks,
    bleed-through, watermark. Character-level: diacritics, punctuation variants, broken
    strokes. Targeted: blur, noise, specks, fade or shading applied only inside the target
-   boxes. 28 perturbations, 116 (perturbation, level) cells.
+   boxes. 28 perturbations, 119 (perturbation, level) cells.
    `optic list-perturbations` shows what is registered;
    `docs/readability_strip_session2.png` shows one target at every level.
 3. **OCR** (`ocr.py`): one Tesseract call per page, `--oem 1 --psm 3`, returning the page
@@ -61,8 +75,11 @@ own threading disabled, so the same page always gives the same text.
    mode additionally collapses the classic OCR confusions (0/O, 1/l/I, 5/S, ...) and
    drops punctuation. A page passes when every target is found. `optic score --explain`
    prints the exact rules.
-5. **Report** (Session 4): CSV, Markdown table of attack success by perturbation and
-   intensity, baseline row, and a contact sheet so a person can confirm readability.
+5. **Report** (`optic report`): from the CSV, a Markdown report with the baseline row, a
+   ranking, attack success by perturbation and level (strict and lenient), per-family
+   summaries, loss by target kind, confidence per level, the pass/fail definition and the
+   level tables, plus a contact sheet of one target at every level so a person can confirm
+   the pages are still readable.
 
 Results are a long-format CSV, one row per (run, target), in `data/results/`.
 
@@ -149,7 +166,7 @@ src/optic_redteam/
   generate/        spec.py (content model), templates.py (seeded documents),
                    render.py (Pillow renderer), pdf_import.py (our own PDFs via PyMuPDF)
   perturb/         base.py (interface + registry), geometric.py, degrade.py, lighting.py
-  report.py        attack-success table over result rows
+  report.py        attack-success table, Markdown report, contact sheet
   ocr.py           Tesseract wrapper
   score.py         pass/fail definition, pure
   run.py           job runner (process pool) and CSV
@@ -168,4 +185,6 @@ runner, baseline gate at 100%.
 Session 2 done: eleven perturbations in three families, `optic sweep`, attack-success
 table.
 Session 3 done: typographic, overlay, character-level and targeted families, 28
-perturbations in all, `optic import-image`. Next: Markdown report, contact sheet, `make demo`.
+perturbations in all, `optic import-image`.
+Session 4 done: `optic report` (Markdown + contact sheet), `make demo`. The red-team
+harness is feature-complete for the sponsor's definition of success.

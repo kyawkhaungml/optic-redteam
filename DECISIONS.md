@@ -230,3 +230,15 @@ accent test does not already measure for OCR purposes.
 and 4, one seed (about 1,000 jobs, 3 min, what `make demo` runs); `sweep_full.toml` three
 seeds. *Why.* The sponsor asked for a demo in a few minutes and a full table; both exist
 without either compromising the other.
+
+**D-21 (2026-10-20) The report is generated, never hand-written.**
+`optic report` builds `report.md` and `contact_sheet.png` from the sweep CSV and the attacked
+pages on disk. Sections: baseline gate, ranking by worst level, the strict/lenient table by
+perturbation and level, a plain-language clause per perturbation derived from its cells
+(harmless / cliff between levels / damaging from level 1), loss by target kind, confidence per
+level, the contact sheet, and a method section whose pass/fail text and level tables are read
+from the code (`score.__doc__`, the registry) so they cannot drift. Every attacked PNG now has
+a manifest beside it with the boxes as they are on that page, which is what the contact sheet
+crops. `make demo` = generate, two-level sweep, report: a few minutes.
+*Why.* The sponsor's deliverable is a results table a stranger can read; generating it from the
+same rows the sweep wrote means the numbers in the prose are the numbers in the data.

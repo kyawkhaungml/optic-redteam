@@ -171,6 +171,40 @@ def sweep(
 
 
 @app.command()
+def report(
+    csv: Path = typer.Option(Path("data/results/sweep.csv"), help="Sweep CSV to report on."),
+    out: Path = typer.Option(Path("data/results/report.md")),
+    pages: Path = typer.Option(Path("data/clean")),
+    attacked: Path = typer.Option(Path("data/attacked")),
+    contact_sheet: Path = typer.Option(Path("data/results/contact_sheet.png")),
+    no_contact_sheet: bool = typer.Option(False, help="Skip the contact sheet (no attacked pages on disk)."),
+    config_name: str = typer.Option("configs/sweep.toml", help="Named in the report's reproduce line."),
+) -> None:
+    """Build the Markdown report and the contact sheet from a sweep CSV."""
+    from .report import contact_sheet as build_sheet, render_markdown, rows_from_csv
+
+    rows = rows_from_csv(csv)
+    if not rows:
+        typer.echo(f"no rows in {csv}", err=True)
+        raise typer.Exit(2)
+    sheet_rel = None
+    if not no_contact_sheet:
+        if not (attacked.exists() and any(attacked.iterdir())):
+            typer.echo(f"{attacked} is empty; skipping the contact sheet (run `optic sweep` with --attacked)", err=True)
+        else:
+            build_sheet(pages, attacked, contact_sheet)
+            try:
+                sheet_rel = str(contact_sheet.resolve().relative_to(out.resolve().parent))
+            except ValueError:
+                sheet_rel = str(contact_sheet)
+            typer.echo(f"wrote {contact_sheet}")
+    md = render_markdown(rows, contact_sheet=sheet_rel, command="make sweep && make report", config_name=config_name)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(md, encoding="utf-8")
+    typer.echo(f"wrote {out} ({len(md.splitlines())} lines)")
+
+
+@app.command()
 def ocr(image: Path, words: bool = typer.Option(False, help="Print word boxes and confidences.")) -> None:
     """Run Tesseract on one image and print what it read."""
     from .generate.render import load_png
