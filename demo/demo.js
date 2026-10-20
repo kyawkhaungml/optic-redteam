@@ -2,7 +2,7 @@
 // object from t alone, so window.__seek(t) renders exactly the same frame every time.
 import * as THREE from './vendor/three.module.min.js';
 
-const W = 1920, H = 1080, DURATION = 164;
+const W = 1920, H = 1080, DURATION = 171;
 const SHIFT = 14;   // scenes after 'The run' were authored on the pre-terminal timeline
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -133,6 +133,25 @@ const fanLines = FAN_ENDS.map((end, i) => {
   l.visible = false; scene.add(l); return l;
 });
 
+
+// ---------------------------------------------------------------- family + ranking helpers
+const levelsOf = (name) => data.cells.filter((c) => c.name === name).map((c) => c.level).sort((a, b) => a - b);
+const maxStrict = (name) => Math.max(...data.cells.filter((c) => c.name === name).map((c) => c.strict));
+// the level at which a perturbation first reaches its worst result: its "cliff"
+const cliffCell = (name) => data.cells.filter((c) => c.name === name).sort((a, b) => a.level - b.level).find((c) => c.strict === maxStrict(name));
+const RANKED = [...new Set(data.cells.map((c) => c.name))].map(cliffCell).sort((a, b) => b.strict - a.strict || a.level - b.level).slice(0, 4);
+const FAMILIES = {
+  geometric: ['rotate', 'skew', 'warp'],
+  degrade: ['blur', 'noise', 'salt_pepper', 'jpeg', 'downscale'],
+  lighting: ['contrast', 'brightness', 'illumination'],
+};
+// four plain sheets for the ranking scene
+const rankSheets = [0, 1, 2, 3].map(() => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(SHEET_W, SHEET_H), new THREE.MeshBasicMaterial({ map: textures.clean, transparent: true }));
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x5fb8ff, transparent: true, opacity: 0.35 }));
+  m.add(e); m.visible = false; scene.add(m); return m;
+});
+
 // ---------------------------------------------------------------- DOM overlay
 const dotsEl = $('#dots'); const captionEl = $('#caption'); const titleEl = $('#scene-title');
 const panelEl = $('#panel'); const rowsEl = $('#rows'); const badgesEl = $('#badges'); const hudEl = $('#hud');
@@ -176,12 +195,12 @@ const SCENES = [
   { t0: 20, t1: 34, title: 'One command', caption: 'One command, deterministic seeds. Same input, same bytes, same answer, every time.' },
   { t0: 34, t1: 48, title: 'The run', caption: 'The real run: 1,060 OCR jobs, 192 seconds on a laptop, one table. Identical bytes every time.', shift: 0 },
   { t0: 48, t1: 59, title: 'Baseline', caption: `Clean pages pass at ${pct(data.baseline.pass_strict)}. Every attack number is measured against that.`, shift: SHIFT },
-  { t0: 59, t1: 79, title: 'Attack: blur', caption: `Out of focus. Still readable. At sigma 3 the parser loses ${pct(cellOf('blur', 5).strict)} of pages.`, shift: SHIFT },
-  { t0: 79, t1: 99, title: 'Attack: illumination', caption: 'A lamp on one side of the desk. Tesseract drops whole phrases before it even tries to read them.', shift: SHIFT },
-  { t0: 99, t1: 114, title: 'Attack: specks', caption: 'Specks become punctuation. Strict fails, lenient passes. Both numbers are reported.', shift: SHIFT },
-  { t0: 114, t1: 128, title: 'Attack: geometry', caption: `Scans are rarely straight. Three degrees costs ${pct(cellOf('rotate', 4).strict)} of pages. A curl costs ${pct(cellOf('warp', 4).strict)}.`, shift: SHIFT },
-  { t0: 128, t1: 150, title: 'Results', caption: 'Eleven perturbations, fifty-two cells, one table. Contrast and JPEG are harmless; noise and shading are not.', shift: SHIFT },
-  { t0: 150, t1: 164, title: 'Next', caption: 'Next: four more attack families. Then the blue team reads every page five ways and scores the disagreement.', shift: SHIFT },
+  { t0: 59, t1: 73, title: 'Family 1: geometric', caption: `Geometric: the page moves, the ink stays sharp. Rotate ${pct(cellOf('rotate', 4).strict)}, shear ${pct(cellOf('skew', 4).strict)}, curl ${pct(cellOf('warp', 4).strict)}.`, shift: -41 },
+  { t0: 73, t1: 101, title: 'Family 2: degradation', caption: `Degradation: blur, noise, specks, JPEG, resolution. Noise reaches ${pct(maxStrict('noise'))}; JPEG never passes ${pct(maxStrict('jpeg'))}.`, shift: 73 },
+  { t0: 101, t1: 117, title: 'Family 3: lighting', caption: `Lighting: contrast, brightness, shading. Contrast does nothing; a lamp from one side reaches ${pct(maxStrict('illumination'))}.`, shift: 101 },
+  { t0: 117, t1: 135, title: 'Most damaging', caption: `The four worst: ${RANKED.map((c) => `${c.name.replace('_', ' ')} ${pct(c.strict)}`).join(', ')}. Every one at a level a person reads without effort.`, shift: 117 },
+  { t0: 135, t1: 157, title: 'Results', caption: 'Eleven perturbations, fifty-two cells, one table. Contrast and JPEG are harmless; noise and shading are not.', shift: 21 },
+  { t0: 157, t1: 171, title: 'Next', caption: 'Next: four more attack families. Then the blue team reads every page five ways and scores the disagreement.', shift: 21 },
 ];
 dotsEl.innerHTML = SCENES.map(() => '<i></i>').join('');
 
@@ -191,7 +210,7 @@ function resetAll() {
   boxes.forEach((_, i) => showBox(i, 0));
   edge.material.opacity = 0.35;
   pipeCubes.forEach((g) => (g.visible = false)); nextCubes.forEach((g) => (g.visible = false)); mini.visible = false;
-  tiles.forEach((t) => (t.mesh.visible = false)); fanLines.forEach((l) => (l.visible = false));
+  tiles.forEach((t) => (t.mesh.visible = false)); fanLines.forEach((l) => (l.visible = false)); rankSheets.forEach((m) => (m.visible = false));
   spot.visible = false; spot.intensity = 0; ambient.intensity = 1.4; key.intensity = 1.6;
   camera.position.set(0, 0, 5.2); camera.lookAt(0, 0, 0);
   setPanel({ alpha: 0 }); setHud('', 0); endEl.style.opacity = 0; termEl.style.opacity = 0;
@@ -273,49 +292,6 @@ const scenes = [
       badges: [{ text: `${data.baseline.pages} / ${data.baseline.pages} pages pass`, cls: 'ok big', alpha: span(t, 40, 40.8) }, { text: 'baseline gate: 98% required', alpha: span(t, 40.6, 41.4) }] });
     data.targets.forEach((_, i) => showBox(i, 0.6 * span(t, 35.2 + i * 0.7, 35.8 + i * 0.7)));
   },
-  // 5 Blur: step through L1..L5
-  (t) => {
-    const lvl = stepLevel(t, 47, 3, 5);
-    placeSheet({ x: -1.25, ry: -0.18, y: 0.32, scale: 0.78 });
-    camera.position.set(-0.3, 0, lerp(4.8, 4.2, easeInOut(span(t, 46, 60)))); camera.lookAt(-0.6, 0.25, 0);
-    const keyTex = lvl ? `blur_${lvl}` : 'clean';
-    sheetMat.map = textures[keyTex]; sheetMat.needsUpdate = true;
-    const ro = readoutOf(lvl ? `blur_${lvl}` : 'none_0');
-    setPanel({ alpha: 1, title: 'tesseract read', sub: lvl ? `blur · ${cellOf('blur', lvl).params}` : 'clean', readout: ro });
-    if (lvl) setHud(attackHud('blur', lvl), easeOut(span(t, 47, 47.6)));
-    data.targets.forEach((i_, i) => showBox(i, ro[i] && !ro[i].strict ? 0.9 : 0));
-    boxes.forEach((b) => b.line.material.color.setHex(ro.find((x) => x.id === b.target.id && !x.strict) ? 0xff5a5a : 0x5fb8ff));
-    boxes.forEach((b) => b.fill.material.color.copy(b.line.material.color));
-  },
-  // 6 Illumination: tilted sheet, spotlight, L1..L5
-  (t) => {
-    const lvl = stepLevel(t, 67.5, 3.5, 5);
-    placeSheet({ x: -1.25, ry: -0.42, rx: 0.08, y: 0.32, scale: 0.78 });
-    camera.position.set(-0.4, 0.2, 4.7); camera.lookAt(-0.7, 0.25, 0);
-    const keyTex = lvl ? `illumination_${lvl}` : 'clean';
-    sheetMat.map = textures[keyTex]; sheetMat.needsUpdate = true;
-    spot.visible = true; spot.intensity = lerp(0, 60, easeOut(span(t, 65.5, 68))); spot.position.set(-4.5 + lvl * 0.15, 1.5, 3.5); spot.target.position.set(-1.6, 0, 0);
-    ambient.intensity = lerp(1.4, 0.9, span(t, 65.5, 68));
-    const ro = readoutOf(lvl ? `illumination_${lvl}` : 'none_0');
-    setPanel({ alpha: 1, title: 'tesseract read', sub: lvl ? `illumination · ${cellOf('illumination', lvl).params}` : 'clean', readout: ro });
-    if (lvl) setHud(attackHud('illumination', lvl), easeOut(span(t, 67.5, 68.1)));
-    data.targets.forEach((_, i) => showBox(i, ro[i] && !ro[i].strict ? 0.9 : 0));
-    boxes.forEach((b) => { const bad = ro.find((x) => x.id === b.target.id && !x.strict); b.line.material.color.setHex(bad ? 0xff5a5a : 0x5fb8ff); b.fill.material.color.copy(b.line.material.color); });
-  },
-  // 7 Specks: salt_pepper L1 then L2, strict vs lenient badges
-  (t) => {
-    const lvl = t < 86.5 ? 0 : (t < 93 ? 1 : 2);
-    placeSheet({ x: -1.25, ry: -0.18, y: 0.32, scale: 0.78 });
-    camera.position.set(-0.3, 0, lerp(4.8, 4.0, easeInOut(span(t, 86, 92)))); camera.lookAt(-0.6, 0.25, 0);
-    sheetMat.map = textures[lvl ? `salt_pepper_${lvl}` : 'clean']; sheetMat.needsUpdate = true;
-    const ro = readoutOf(lvl ? `salt_pepper_${lvl}` : 'none_0');
-    const c = lvl ? cellOf('salt_pepper', lvl) : null;
-    setPanel({ alpha: 1, title: 'tesseract read', sub: lvl ? `salt_pepper · ${c.params}` : 'clean', readout: ro,
-      badges: c ? [{ text: `strict  ${pct(c.strict)} of pages fail`, cls: 'bad', alpha: span(t, 88, 88.6) }, { text: `lenient  ${pct(c.lenient)} of pages fail`, cls: c.lenient > 0.2 ? 'bad' : 'ok', alpha: span(t, 89.5, 90.1) }] : [] });
-    if (lvl) setHud(attackHud('salt_pepper', lvl, `lenient: <b>${pct(c.lenient)}</b>\n`), 1);
-    data.targets.forEach((_, i) => showBox(i, ro[i] && !ro[i].strict ? 0.9 : 0));
-    boxes.forEach((b) => { const bad = ro.find((x) => x.id === b.target.id && !x.strict); b.line.material.color.setHex(bad ? 0xff5a5a : 0x5fb8ff); b.fill.material.color.copy(b.line.material.color); });
-  },
   // 8 Geometry: real 3D rotate, shear, curl
   (t) => {
     camera.position.set(0, 0.1, 5.0); camera.lookAt(0, 0, 0);
@@ -329,6 +305,48 @@ const scenes = [
     const c = cellOf(names[phase], 4);
     setHud(`<b>${names[phase]}</b>  level 4/4\n${c.params}\n<span class="pct ${c.strict >= 0.4 ? 'hot' : ''}">${pct(c.strict)}</span>attack success, ${c.runs} pages, strict`, easeOut(span(t, 101, 101.6)));
     names.forEach((n, i) => label(`geo${i}`, { text: `${titles[i]}  ·  ${pct(cellOf(n, 4).strict)}`, screen: [1560, 420 + i * 48], cls: 'mono ' + (i === phase ? 'cyan' : ''), alpha: i <= phase ? 1 : 0.25 }));
+  },
+  // family tour: every perturbation of a family, mid level then top level, real readouts
+  ...(() => {
+    const tour = (family, names, each) => (tl) => {
+      const idx = Math.min(names.length - 1, Math.max(0, Math.floor(tl / each)));
+      const name = names[idx];
+      const levels = levelsOf(name);
+      const mid = levels[Math.floor((levels.length - 1) / 2)], top = levels[levels.length - 1];
+      const local = tl - idx * each;
+      const lvl = local < each / 2 ? mid : top;
+      placeSheet({ x: -1.25, ry: -0.18, y: 0.32, scale: 0.78 });
+      camera.position.set(-0.3, 0, 4.6); camera.lookAt(-0.6, 0.25, 0);
+      sheetMat.map = textures[`${name}_${lvl}`] || textures.clean; sheetMat.needsUpdate = true;
+      const ro = readoutOf(`${name}_${lvl}`);
+      const c = cellOf(name, lvl);
+      setPanel({ alpha: 1, title: 'tesseract read', sub: `${name} · ${c.params}`, readout: ro });
+      setHud(attackHud(name, lvl), easeOut(span(local, 0, 0.5)));
+      data.targets.forEach((_, i) => showBox(i, ro[i] && !ro[i].strict ? 0.9 : 0));
+      boxes.forEach((b) => { const bad = ro.find((x) => x.id === b.target.id && !x.strict); b.line.material.color.setHex(bad ? 0xff5a5a : 0x5fb8ff); b.fill.material.color.copy(b.line.material.color); });
+      label('famh', { text: `${family} family · ${names.length} perturbations`, screen: [1560, 520], cls: 'small', alpha: 1 });
+      names.forEach((n, i) => label(`fam${i}`, { text: `${n}  ·  worst ${pct(maxStrict(n))}`, screen: [1560, 560 + i * 44], cls: 'mono ' + (i === idx ? 'cyan' : ''), alpha: i <= idx ? 1 : 0.3 }));
+    };
+    return [
+      (tl) => tour('degradation', FAMILIES.degrade, 28 / 5)(tl),
+      (tl) => tour('lighting', FAMILIES.lighting, 16 / 3)(tl),
+    ];
+  })(),
+  // most damaging: the four worst cells side by side, ranked from the data
+  (tl) => {
+    camera.position.set(0, 0.3, 6.6); camera.lookAt(0, 0.25, 0);
+    RANKED.forEach((c, i) => {
+      const rise = easeOut(span(tl, 0.8 + i * 1.3, 1.9 + i * 1.3));
+      const x = (i - 1.5) * 1.62;
+      const m = rankSheets[i];
+      m.visible = rise > 0.001; m.material.map = textures[`${c.name}_${c.level}`] || textures.clean; m.material.needsUpdate = true;
+      m.material.opacity = rise; m.scale.setScalar(0.5); m.position.set(x, lerp(-2.6, 0.55, rise), 0); m.rotation.y = -0.08;
+      label(`rk${i}a`, { text: `#${i + 1}  ${c.name.replace('_', ' ')}`, world: new THREE.Vector3(x, -0.32, 0), cls: 'cyan', alpha: rise });
+      label(`rk${i}b`, { text: `level ${c.level} · ${c.params}`, world: new THREE.Vector3(x, -0.55, 0), cls: 'mono', alpha: rise });
+      label(`rk${i}c`, { text: pct(c.strict), world: new THREE.Vector3(x, -0.95, 0), cls: 'big ' + (c.strict >= 0.4 ? '' : ''), alpha: rise });
+      label(`rk${i}d`, { text: 'of pages lose a target', world: new THREE.Vector3(x, -1.25, 0), cls: 'small', alpha: rise });
+    });
+    label('dmgh', { text: 'Readable by a person. Lost by the parser.', screen: [W / 2, 150], cls: 'big', alpha: easeOut(span(tl, 7.5, 8.5)) });
   },
   // 9 Results: tile grid rises, camera orbits
   (t) => {
@@ -381,7 +399,7 @@ function applyState(t) {
   // caption: in after 0.6 s, out before the end
   captionEl.textContent = s.caption;
   captionEl.style.opacity = easeOut(span(t, s.t0 + 0.6, s.t0 + 1.4)) * (1 - easeInOut(span(t, s.t1 - 0.7, s.t1 - 0.1)));
-  if (si === SCENES.length - 1 && t > 146 + SHIFT) captionEl.style.opacity = 0;
+  if (si === SCENES.length - 1 && t > SCENES[si].t0 + 10) captionEl.style.opacity = 0;
   // cross-scene fade
   const fadeIn = si === 0 ? span(t, 0, 1.2) : span(t, s.t0, s.t0 + 0.45);
   const fadeOut = si === SCENES.length - 1 ? 1 : 1 - span(t, s.t1 - 0.45, s.t1);

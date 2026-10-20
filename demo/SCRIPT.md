@@ -1,6 +1,6 @@
 # Voice-over script: Optic red-team walkthrough
 
-Total about 164 s. Speak at a relaxed pace, roughly 2.2 words per second; each block is
+Total about 171 s. Speak at a relaxed pace, roughly 2.2 words per second; each block is
 timed to its scene with a little slack at the end. The caption line is what appears on
 screen; the spoken lines go underneath. Every number quoted is from `docs/sweep_session2.txt`.
 
@@ -11,12 +11,12 @@ screen; the spoken lines go underneath. Every number quoted is from `docs/sweep_
 | 3 | 0:20-0:34 | One command |
 | 4 | 0:34-0:48 | The run |
 | 5 | 0:48-0:59 | Baseline |
-| 6 | 0:59-1:19 | Attack: blur |
-| 7 | 1:19-1:39 | Attack: illumination |
-| 8 | 1:39-1:54 | Attack: specks |
-| 9 | 1:54-2:08 | Attack: geometry |
-| 10 | 2:08-2:30 | Results |
-| 11 | 2:30-2:44 | Next |
+| 6 | 0:59-1:13 | Family 1: geometric |
+| 7 | 1:13-1:41 | Family 2: degradation |
+| 8 | 1:41-1:57 | Family 3: lighting |
+| 9 | 1:57-2:15 | Most damaging |
+| 10 | 2:15-2:37 | Results |
+| 11 | 2:37-2:51 | Next |
 
 ## 1. Red team (0:00)
 Caption: *Can a document a person reads still fool the machine?*
@@ -43,32 +43,32 @@ Caption: *Clean pages pass at 100%. Every attack number is measured against that
 
 > First, the clean pages. Tesseract reads every target on all twenty pages, and a page passes only if all five targets survive, exactly. That one hundred percent baseline is the gate. If it ever slips, the attack numbers mean nothing.
 
-## 6. Attack: blur (0:59)
-Caption: *Out of focus. Still readable. At sigma 3 the parser loses 70% of pages.*
+## 6. Family 1: geometric (0:59)
+Caption: *Geometric: the page moves, the ink stays sharp. Rotate 45%, shear 0%, curl 45%.*
 
-> Now the attacks. Here is the same page going out of focus, in five documented steps. You can still read the part number at every step. Tesseract cannot. At level four it loses forty percent of pages, and at level five, seventy. Notice the confidence score falling before the text does.
+> Three families of attacks. First, geometric: the page moves but the ink stays sharp. Rotate it by three degrees and forty-five percent of pages lose a target. Shear it, and nothing happens. Curl it like a page that would not lie flat, and again forty-five percent.
 
-## 7. Attack: illumination (1:19)
-Caption: *A lamp on one side of the desk. Tesseract drops whole phrases before it even tries to read them.*
+## 7. Family 2: degradation (1:13)
+Caption: *Degradation: blur, noise, specks, JPEG, resolution. Noise reaches 100%; JPEG never passes 5%.*
 
-> This one surprised us. A gentle shading from one edge, like a desk lamp. At the second level, a person reads the page without effort, yet whole phrases vanish from the output. Not misread. Gone. The layout stage decided that region was not text, so the recognizer never looked at it.
+> Second, degradation: what copying, scanning and re-sharing do to a page. Blur is harmless until it suddenly is not. Noise, fine grain over the page, is the most destructive attack we have: at the third level Tesseract loses every page, and soon returns no words at all. Specks come back as stray punctuation. JPEG compression and lost resolution barely register.
 
-## 8. Attack: specks (1:39)
-Caption: *Specks become punctuation. Strict fails, lenient passes. Both numbers are reported.*
+## 8. Family 3: lighting (1:41)
+Caption: *Lighting: contrast, brightness, shading. Contrast does nothing; a lamp from one side reaches 90%.*
 
-> Dust and dropouts, half a percent of pixels. Strictly, half the pages fail, because the specks come back as stray commas and colons. Leniently, none fail, because the characters are still right. We report both, so the detector team knows what kind of failure it is looking at.
+> Third, lighting. Washing out the contrast does nothing; Tesseract re-stretches it. Fading the ink makes it invent characters. And a shading gradient from one edge, like a desk lamp, drops whole phrases from the output. Not misread. Gone. The layout stage decided that region was not text.
 
-## 9. Attack: geometry (1:54)
-Caption: *Scans are rarely straight. Three degrees costs 45% of pages. A curl costs 45%.*
+## 9. Most damaging (1:57)
+Caption: *The four worst: noise 100%, salt pepper 100%, illumination 90%, blur 70%. Every one at a level a person reads without effort.*
 
-> Scans are rarely straight. Rotate the page by three degrees and forty-five percent of pages lose a target. Shear it, and nothing happens. Curl it like a page that would not lie flat, and again forty-five percent.
+> Ranked from the data, the four most damaging attacks, each at the level where it does its worst. Noise, specks, shading, blur. Look at the pages. Every one is readable by a person. Every one is lost by the parser.
 
-## 10. Results (2:08)
+## 10. Results (2:15)
 Caption: *Eleven perturbations, fifty-two cells, one table. Contrast and JPEG are harmless; noise and shading are not.*
 
 > All of it lands in one table. Eleven perturbations, up to five levels each, fifty-two cells, every number reproducible from the command you saw. Contrast, skew and JPEG compression barely matter. Blur, rotation, noise and shading matter a great deal, and the noise column goes to one hundred percent while the page is still readable.
 
-## 11. Next (2:30)
+## 11. Next (2:37)
 Caption: *Next: four more attack families. Then the blue team reads every page five ways and scores the disagreement.*
 
 > Next come four more attack families: typography, overlays, look-alike glyphs, and attacks aimed only at the target words. Then the blue team takes over: read every page five different ways, and treat disagreement as risk. Optic. Trust the Source.

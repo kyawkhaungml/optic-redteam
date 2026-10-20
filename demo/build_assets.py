@@ -20,16 +20,11 @@ PAGE = "page_0000"
 SEED = 0
 TEX_WIDTH = 1024
 
-# (perturbation, levels) whose attacked pages become textures
-TEXTURES = {
-    "blur": [1, 2, 3, 4, 5],
-    "illumination": [1, 2, 3, 4, 5],
-    "salt_pepper": [1, 2],
-    "noise": [2, 3],
-    "rotate": [4],
-    "skew": [4],
-    "warp": [4],
-}
+# every registered perturbation at every level becomes a texture (about 25 MB, gitignored)
+def texture_plan() -> dict[str, list[int]]:
+    sys.path.insert(0, str(ROOT / "src"))
+    from optic_redteam import perturb
+    return {n: sorted(perturb.get(n).levels) for n in perturb.names() if n != "none"}
 
 
 def fail(msg: str) -> None:
@@ -62,7 +57,7 @@ def main() -> None:
     } for t in manifest["targets"]]
 
     textures = {"clean": export_texture(clean_png, "clean")}
-    for name, levels in TEXTURES.items():
+    for name, levels in texture_plan().items():
         for lvl in levels:
             src = attacked / name / f"i{lvl}" / f"{PAGE}_s{SEED}.png"
             if not src.exists():

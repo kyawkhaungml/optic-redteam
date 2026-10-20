@@ -95,7 +95,7 @@ images compress badly). They are gitignored; `make clean` removes them.
 ## Walkthrough video
 
 `demo/` holds a self-playing 3D walkthrough (Three.js) in the same visual language as the
-Optic concept demo: eleven scenes, about 164 seconds, every page, OCR readout and number taken
+Optic concept demo: eleven scenes, about 171 seconds, every page, OCR readout and number taken
 from the harness's own output. `demo/SCRIPT.md` is the voice-over script with timings.
 
 ```
