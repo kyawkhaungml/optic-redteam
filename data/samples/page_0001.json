@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "page_id": "page_0001",
+  "image": "page_0001.png",
+  "width": 1700,
+  "height": 2200,
+  "dpi": 200,
+  "seed": 1,
+  "source": {
+    "kind": "synthetic",
+    "template": "memo",
+    "font": "DejaVuSans",
+    "font_px": 31,
+    "letter_spacing": 0
+  },
+  "targets": [
+    {
+      "id": "t0",
+      "text": "2025-04-26",
+      "kind": "date",
+      "bbox": [
+        449,
+        391,
+        629,
+        414
+      ],
+      "tokens": [
+        {
+          "text": "2025-04-26",
+          "bbox": [
+            449,
+            391,
+            629,
+            414
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "text": "WO-2024-9423",
+      "kind": "code",
+      "bbox": [
+        449,
+        472,
+        685,
+        495
+      ],
+      "tokens": [
+        {
+          "text": "WO-2024-9423",
+          "bbox": [
+            449,
+            472,
+            685,
+            495
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "text": "4184-99-668-1775",
+      "kind": "part_number",
+      "bbox": [
+        701,
+        723,
+        991,
+        746
+      ],
+      "tokens": [
+        {
+          "text": "4184-99-668-1775",
+          "bbox": [
+            701,
+            723,
+            991,
+            746
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "text": "78.4 kg",
+      "kind": "quantity",
+      "bbox": [
+        695,
+        767,
+        812,
+        797
+      ],
+      "tokens": [
+        {
+          "text": "78.4",
+          "bbox": [
+            695,
+            768,
+            764,
+            791
+          ]
+        },
+        {
+          "text": "kg",
+          "bbox": [
+            774,
+            767,
+            812,
+            797
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "text": "tag out until parts arrive",
+      "kind": "phrase",
+      "bbox": [
+        532,
+        899,
+        912,
+        929
+      ],
+      "tokens": [
+        {
+          "text": "tag",
+          "bbox": [
+            532,
+            901,
+            583,
+            929
+          ]
+        },
+        {
+          "text": "out",
+          "bbox": [
+            593,
+            901,
+            644,
+            923
+          ]
+        },
+        {
+          "text": "until",
+          "bbox": [
+            653,
+            899,
+            722,
+            923
+          ]
+        },
+        {
+          "text": "parts",
+          "bbox": [
+            732,
+            901,
+            812,
+            929
+          ]
+        },
+        {
+          "text": "arrive",
+          "bbox": [
+            822,
+            899,
+            912,
+            923
+          ]
+        }
+      ]
+    }
+  ]
+}

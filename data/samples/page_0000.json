@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "page_id": "page_0000",
+  "image": "page_0000.png",
+  "width": 1700,
+  "height": 2200,
+  "dpi": 200,
+  "seed": 0,
+  "source": {
+    "kind": "synthetic",
+    "template": "maintenance_table",
+    "font": "DejaVuSans",
+    "font_px": 31,
+    "letter_spacing": 0
+  },
+  "targets": [
+    {
+      "id": "t0",
+      "text": "RQ-2025-7777",
+      "kind": "code",
+      "bbox": [
+        435,
+        354,
+        662,
+        381
+      ],
+      "tokens": [
+        {
+          "text": "RQ-2025-7777",
+          "bbox": [
+            435,
+            354,
+            662,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "text": "2025-02-15",
+      "kind": "date",
+      "bbox": [
+        435,
+        435,
+        615,
+        458
+      ],
+      "tokens": [
+        {
+          "text": "2025-02-15",
+          "bbox": [
+            435,
+            435,
+            615,
+            458
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "text": "5913-12-290-6263",
+      "kind": "part_number",
+      "bbox": [
+        542,
+        946,
+        832,
+        969
+      ],
+      "tokens": [
+        {
+          "text": "5913-12-290-6263",
+          "bbox": [
+            542,
+            946,
+            832,
+            969
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "text": "58 N-m",
+      "kind": "quantity",
+      "bbox": [
+        868,
+        946,
+        992,
+        969
+      ],
+      "tokens": [
+        {
+          "text": "58",
+          "bbox": [
+            868,
+            946,
+            907,
+            969
+          ]
+        },
+        {
+          "text": "N-m",
+          "bbox": [
+            927,
+            946,
+            992,
+            969
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "text": "tag out until parts arrive",
+      "kind": "phrase",
+      "bbox": [
+        1071,
+        1546,
+        1451,
+        1576
+      ],
+      "tokens": [
+        {
+          "text": "tag",
+          "bbox": [
+            1071,
+            1548,
+            1122,
+            1576
+          ]
+        },
+        {
+          "text": "out",
+          "bbox": [
+            1132,
+            1548,
+            1183,
+            1570
+          ]
+        },
+        {
+          "text": "until",
+          "bbox": [
+            1193,
+            1546,
+            1262,
+            1570
+          ]
+        },
+        {
+          "text": "parts",
+          "bbox": [
+            1271,
+            1548,
+            1351,
+            1576
+          ]
+        },
+        {
+          "text": "arrive",
+          "bbox": [
+            1361,
+            1546,
+            1451,
+            1570
+          ]
+        }
+      ]
+    }
+  ]
+}

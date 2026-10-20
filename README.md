@@ -1,0 +1,147 @@
+# Optic red-team harness
+
+Which human-readable perturbations make a mainstream OCR engine fail to read known
+target text? This repo generates its own test documents, perturbs them, runs
+Tesseract 5, and reports attack success rate by perturbation family and intensity.
+
+Built by Team Optic for "Trust the Source", a Columbia Hacking for Defense project
+sponsored by NIWC Pacific. Defensive research on documents we generate ourselves. The
+results feed a disagreement-based detector built next by the blue team, which reuses
+the perturbation library and the scorer unchanged.
+
+## Quick start
+
+```
+brew install tesseract      # one-time; the only non-Python dependency
+make setup                  # venv on python3.13, installs the package as `optic`
+make test
+make baseline               # 20 clean pages -> Tesseract -> pass/fail gate
+make sweep                  # every perturbation x level on 20 pages, prints the table
+```
+
+`make baseline` ends with a table like this (Tesseract 5.5.3, Apple M-series laptop,
+about 3 seconds for 20 pages across 7 processes):
+
+```
+pages: 20   tesseract 5.5.3
+page pass   strict 100.0%   lenient 100.0%
+target pass strict 100.0%   lenient 100.0%
+baseline gate passed (100.0% >= 98%)
+```
+
+Everything is deterministic: `optic generate --seed 0` produces byte-identical PNGs on
+any machine (fonts are vendored), and Tesseract is pinned to one engine mode with its
+own threading disabled, so the same page always gives the same text.
+
+## What a run does
+
+1. **Generate** (`optic generate`): renders synthetic one-page documents (maintenance
+   record, memorandum, parts requisition) at US Letter, 200 dpi. Each page carries five
+   target strings, one per kind: part number, quantity with unit, date, code, phrase.
+   A JSON manifest next to each PNG records every target and its pixel bounding box.
+   `optic import-pdf our.pdf -t "45 N-m" -t "WO-2026-0413"` does the same for our own
+   PDFs, locating the targets in the text layer.
+2. **Perturb** (`perturb/`): each perturbation is a pure function
+   `(image, params, seed) -> image` with documented intensity levels (DECISIONS D-15).
+   Geometric: rotate, skew, warp. Degradation: blur, noise, salt-and-pepper, JPEG,
+   downscale. Lighting: contrast, brightness, uneven illumination. Session 3 adds
+   typographic, overlay, character-level and targeted families.
+   `optic list-perturbations` shows what is registered;
+   `docs/readability_strip_session2.png` shows one target at every level.
+3. **OCR** (`ocr.py`): one Tesseract call per page, `--oem 1 --psm 3`, returning the page
+   text plus every word's box and confidence.
+4. **Score** (`score.py`): a target is found if its normalised text is a substring of the
+   normalised page text. *Strict* mode normalises case and whitespace only. *Lenient*
+   mode additionally collapses the classic OCR confusions (0/O, 1/l/I, 5/S, ...) and
+   drops punctuation. A page passes when every target is found. `optic score --explain`
+   prints the exact rules.
+5. **Report** (Session 4): CSV, Markdown table of attack success by perturbation and
+   intensity, baseline row, and a contact sheet so a person can confirm readability.
+
+Results are a long-format CSV, one row per (run, target), in `data/results/`.
+
+## First results (Session 2, 20 pages, one seed, strict mode)
+
+Attack success is the fraction of pages where at least one target was lost. Full table in
+`docs/sweep_session2.txt`; the raw rows in `data/samples/sweep.csv`.
+
+| perturbation | weakest level that fails any page | strongest level tested |
+|---|---|---|
+| noise (Gaussian) | L1 sigma 10: 25% | L3 sigma 35: 100%, L4 and up: nothing recognised at all |
+| salt and pepper | L1 0.5% of pixels: 50% strict, 0% lenient | L5 8%: 100% |
+| uneven illumination | L2 strength 0.4: 65% | L5: 90% |
+| blur | L4 sigma 2.5: 40% | L5 sigma 3.0: 70% |
+| rotate | L3 2 degrees: 15% | L4 3 degrees: 45% |
+| warp | L4 amplitude 12 px: 45% | |
+| brightness (fade) | L1: 5%, flat at about 10% | |
+| downscale, jpeg | at most 5% | |
+| contrast, skew | 0% at every level | |
+
+Three things worth knowing before reading the numbers:
+
+- **Layout analysis fails before character recognition does.** Under a 40% shading
+  gradient, whole phrases disappear from the output with no words detected in their boxes
+  at all, while a person reads the page without effort. The same happens with noise.
+- **Strict versus lenient tells you what kind of failure it is.** Salt-and-pepper at
+  0.5% fails half the pages strictly but none leniently: the specks are read as stray
+  punctuation (`78:4 kg,`), not as wrong characters.
+- **Fading causes hallucination, not loss.** Faded `WO-2026-8940` comes back as
+  `W0O-2026-8940` with the confidence halved.
+
+Disk note: `make sweep` writes about 1,000 attacked PNGs (roughly 800 MB, since noisy
+images compress badly). They are gitignored; `make clean` removes them.
+
+## Walkthrough video
+
+`demo/` holds a self-playing 3D walkthrough (Three.js) in the same visual language as the
+Optic concept demo: ten scenes, about 150 seconds, every page, OCR readout and number taken
+from the harness's own output. `demo/SCRIPT.md` is the voice-over script with timings.
+
+```
+make demo-open      # play it live in the browser
+make demo-video     # render demo/out/optic_redteam_demo.mp4 (1080p, 30 fps, deterministic)
+```
+
+Rendering needs two one-time installs: `.venv/bin/pip install playwright && .venv/bin/playwright
+install chromium`, and ffmpeg (`brew install ffmpeg`). The page is driven by a single time
+variable, so the recorder steps it frame by frame and the MP4 is identical on every run.
+
+## Two OCR concepts you need
+
+*Page segmentation* is Tesseract's first step: it decides where the text blocks, lines
+and words are before recognising a single character. Most pipeline failures we have seen
+so far happen here, not in character recognition. For example a dark 2 px table grid made
+Tesseract drop whole cells from a clean page, and a normal word space inside a short
+table cell was read as no space because the gaps between cells on the same row were so
+much wider.
+
+*Word confidence* is Tesseract's 0 to 100 estimate for each word. It falls before
+recognition fails, so the harness logs it per target as an early-warning signal for the
+detector.
+
+## Layout
+
+```
+src/optic_redteam/
+  manifest.py      page manifest schema (targets + boxes); shared with the blue team
+  generate/        spec.py (content model), templates.py (seeded documents),
+                   render.py (Pillow renderer), pdf_import.py (our own PDFs via PyMuPDF)
+  perturb/         base.py (interface + registry), geometric.py, degrade.py, lighting.py
+  report.py        attack-success table over result rows
+  ocr.py           Tesseract wrapper
+  score.py         pass/fail definition, pure
+  run.py           job runner (process pool) and CSV
+  cli.py           `optic` entrypoint
+tests/             pytest; OCR tests skip when tesseract is absent
+assets/fonts/      vendored DejaVu fonts (see LICENSE there)
+configs/           sweep.toml (demo, 1 seed), sweep_full.toml (3 seeds)
+data/              generated pages and results (gitignored); data/samples is committed
+DECISIONS.md       every design decision, dated, with the reason
+```
+
+## Status
+
+Session 1 done: scaffold, generator with manifests, PDF import, OCR wrapper, scorer,
+runner, baseline gate at 100%.
+Session 2 done: eleven perturbations in three families, `optic sweep`, attack-success
+table. Next: typographic, overlay, character-level and targeted families.

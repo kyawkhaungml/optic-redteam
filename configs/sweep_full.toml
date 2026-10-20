@@ -1,0 +1,8 @@
+# Full sweep: three seeds per cell so stochastic perturbations (noise, salt_pepper,
+# rotation sign, warp phase, illumination direction) are averaged. About 3x the demo time.
+[sweep]
+perturbations = ["rotate", "skew", "warp",
+                 "blur", "noise", "salt_pepper", "jpeg", "downscale",
+                 "contrast", "brightness", "illumination"]
+intensities = "all"
+seeds = [0, 1, 2]

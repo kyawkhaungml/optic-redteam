@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "page_id": "page_0002",
+  "image": "page_0002.png",
+  "width": 1700,
+  "height": 2200,
+  "dpi": 200,
+  "seed": 2,
+  "source": {
+    "kind": "synthetic",
+    "template": "parts_list",
+    "font": "DejaVuSans",
+    "font_px": 31,
+    "letter_spacing": 0
+  },
+  "targets": [
+    {
+      "id": "t0",
+      "text": "DR-2025-5183",
+      "kind": "code",
+      "bbox": [
+        478,
+        300,
+        702,
+        323
+      ],
+      "tokens": [
+        {
+          "text": "DR-2025-5183",
+          "bbox": [
+            478,
+            300,
+            702,
+            323
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "text": "2025-11-01",
+      "kind": "date",
+      "bbox": [
+        478,
+        381,
+        658,
+        404
+      ],
+      "tokens": [
+        {
+          "text": "2025-11-01",
+          "bbox": [
+            478,
+            381,
+            658,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "text": "9188-00-611-7529",
+      "kind": "part_number",
+      "bbox": [
+        327,
+        757,
+        617,
+        780
+      ],
+      "tokens": [
+        {
+          "text": "9188-00-611-7529",
+          "bbox": [
+            327,
+            757,
+            617,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "text": "13.8 mm",
+      "kind": "quantity",
+      "bbox": [
+        1112,
+        757,
+        1261,
+        780
+      ],
+      "tokens": [
+        {
+          "text": "13.8",
+          "bbox": [
+            1112,
+            757,
+            1181,
+            780
+          ]
+        },
+        {
+          "text": "mm",
+          "bbox": [
+            1201,
+            763,
+            1261,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "text": "coolant level below minimum",
+      "kind": "phrase",
+      "bbox": [
+        356,
+        1357,
+        812,
+        1381
+      ],
+      "tokens": [
+        {
+          "text": "coolant",
+          "bbox": [
+            356,
+            1357,
+            470,
+            1381
+          ]
+        },
+        {
+          "text": "level",
+          "bbox": [
+            480,
+            1357,
+            554,
+            1381
+          ]
+        },
+        {
+          "text": "below",
+          "bbox": [
+            563,
+            1357,
+            655,
+            1381
+          ]
+        },
+        {
+          "text": "minimum",
+          "bbox": [
+            665,
+            1357,
+            812,
+            1381
+          ]
+        }
+      ]
+    }
+  ]
+}

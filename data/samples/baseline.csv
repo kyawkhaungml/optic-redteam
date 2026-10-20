@@ -1,0 +1,101 @@
+run_id,page_id,template,perturbation,family,intensity,seed,target_id,target_kind,target_text,found_strict,found_lenient,page_pass_strict,page_pass_lenient,conf_mean,conf_min,words_in_box,ocr_in_box,elapsed_ms,tesseract_version,package_version
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-7777,True,True,True,True,75.43,75.43,1,RQ-2025-7777,991,5.5.3,0.1.0
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t1,date,2025-02-15,True,True,True,True,96.31,96.31,1,2025-02-15,991,5.5.3,0.1.0
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t2,part_number,5913-12-290-6263,True,True,True,True,92.03,92.03,1,5913-12-290-6263,991,5.5.3,0.1.0
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t3,quantity,58 N-m,True,True,True,True,92.38,91.68,2,58 N-m,991,5.5.3,0.1.0
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,96.16,95.86,5,tag out until parts arrive,991,5.5.3,0.1.0
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t0,date,2025-04-26,True,True,True,True,96.62,96.62,1,2025-04-26,791,5.5.3,0.1.0
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t1,code,WO-2024-9423,True,True,True,True,76.1,76.1,1,WO-2024-9423,791,5.5.3,0.1.0
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t2,part_number,4184-99-668-1775,True,True,True,True,90.76,90.76,1,4184-99-668-1775,791,5.5.3,0.1.0
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t3,quantity,78.4 kg,True,True,True,True,96.32,95.78,2,"78.4 kg,",791,5.5.3,0.1.0
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,96.07,95.84,5,tag out until parts arrive.,791,5.5.3,0.1.0
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t0,code,DR-2025-5183,True,True,True,True,92.01,92.01,1,DR-2025-5183,798,5.5.3,0.1.0
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t1,date,2025-11-01,True,True,True,True,92.89,92.89,1,2025-11-01,798,5.5.3,0.1.0
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t2,part_number,9188-00-611-7529,True,True,True,True,91.01,91.01,1,9188-00-611-7529,798,5.5.3,0.1.0
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t3,quantity,13.8 mm,True,True,True,True,96.06,96.01,2,13.8 mm,798,5.5.3,0.1.0
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t4,phrase,coolant level below minimum,True,True,True,True,96.12,95.87,4,coolant level below minimum.,798,5.5.3,0.1.0
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-1717,True,True,True,True,69.9,69.9,1,RQ-2025-1717,886,5.5.3,0.1.0
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t1,date,7 Jul 2024,True,True,True,True,93.4,92.59,3,7 Jul 2024,886,5.5.3,0.1.0
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t2,part_number,3017-99-883-0454,True,True,True,True,91.15,91.15,1,3017-99-883-0454,886,5.5.3,0.1.0
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t3,quantity,49 N-m,True,True,True,True,92.7,92.3,2,49 N-m,886,5.5.3,0.1.0
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t4,phrase,secure loose wiring harness,True,True,True,True,96.49,96.15,4,secure loose wiring harness,886,5.5.3,0.1.0
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t0,date,1 Dec 2025,True,True,True,True,95.28,94.6,3,1 Dec 2025,803,5.5.3,0.1.0
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t1,code,WO-2026-8940,True,True,True,True,83.92,83.92,1,WO-2026-8940,803,5.5.3,0.1.0
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t2,part_number,8138-00-305-2836,True,True,True,True,91.58,91.58,1,8138-00-305-2836,803,5.5.3,0.1.0
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t3,quantity,66.3 bar,True,True,True,True,96.43,96.25,2,"66.3 bar,",803,5.5.3,0.1.0
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t4,phrase,coolant level below minimum,True,True,True,True,96.11,95.92,4,coolant level below minimum.,803,5.5.3,0.1.0
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t0,code,DR-2026-6339,True,True,True,True,92.61,92.61,1,DR-2026-6339,772,5.5.3,0.1.0
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t1,date,11 Aug 2025,True,True,True,True,96.16,95.72,3,11 Aug 2025,772,5.5.3,0.1.0
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t2,part_number,8682-99-819-1933,True,True,True,True,92.56,92.56,1,8682-99-819-1933,772,5.5.3,0.1.0
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t3,quantity,99.2 mm,True,True,True,True,95.3,95.3,2,99.2 mm,772,5.5.3,0.1.0
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,96.04,95.75,5,tag out until parts arrive.,772,5.5.3,0.1.0
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t0,code,RQ-2024-8051,True,True,True,True,77.43,77.43,1,RQ-2024-8051,881,5.5.3,0.1.0
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t1,date,2026-04-22,True,True,True,True,96.5,96.5,1,2026-04-22,881,5.5.3,0.1.0
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t2,quantity,13 N-m,True,True,True,True,86.58,86.58,2,13 N-m,881,5.5.3,0.1.0
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t3,part_number,1380-99-455-3028,True,True,True,True,91.84,91.84,1,1380-99-455-3028,881,5.5.3,0.1.0
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,96.27,95.4,4,inspect torque witness marks,881,5.5.3,0.1.0
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t0,date,3 Oct 2025,True,True,True,True,95.72,95.41,3,3 Oct 2025,763,5.5.3,0.1.0
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t1,code,DR-2026-5728,True,True,True,True,56.44,56.44,1,DR-2026-5728,763,5.5.3,0.1.0
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t2,part_number,3653-01-836-3981,True,True,True,True,92.95,92.95,1,3653-01-836-3981,763,5.5.3,0.1.0
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t3,quantity,377 mm,True,True,True,True,96.35,96.22,2,"377 mm,",763,5.5.3,0.1.0
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,96.45,95.86,5,tag out until parts arrive.,763,5.5.3,0.1.0
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t0,code,RQ-2026-8345,True,True,True,True,92.2,92.2,1,RQ-2026-8345,843,5.5.3,0.1.0
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t1,date,2025-05-24,True,True,True,True,90.48,90.48,1,2025-05-24,843,5.5.3,0.1.0
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t2,quantity,73 Hz,True,True,True,True,93.24,93.24,2,73 Hz,843,5.5.3,0.1.0
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t3,part_number,5760-99-753-1641,True,True,True,True,91.24,91.24,1,5760-99-753-1641,843,5.5.3,0.1.0
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t4,phrase,verify alignment before road test,True,True,True,True,96.19,95.8,5,verify alignment before road test.,843,5.5.3,0.1.0
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t0,code,WO-2024-8889,True,True,True,True,67.3,67.3,1,WO-2024-8889,874,5.5.3,0.1.0
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t1,date,2026-08-17,True,True,True,True,96.65,96.65,1,2026-08-17,874,5.5.3,0.1.0
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t2,quantity,78 N-m,True,True,True,True,91.64,91.64,2,78 N-m,874,5.5.3,0.1.0
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t3,part_number,6314-14-969-8339,True,True,True,True,91.18,91.18,1,6314-14-969-8339,874,5.5.3,0.1.0
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,96.16,95.86,5,tag out until parts arrive,874,5.5.3,0.1.0
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t0,date,2024-01-26,True,True,True,True,96.76,96.76,1,2024-01-26,754,5.5.3,0.1.0
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t1,code,RQ-2024-9307,True,True,True,True,88.71,88.71,1,RQ-2024-9307,754,5.5.3,0.1.0
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t2,part_number,5647-12-129-3919,True,True,True,True,89.81,89.81,1,5647-12-129-3919,754,5.5.3,0.1.0
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t3,quantity,60.6 L,True,True,True,True,92.83,92.62,2,"60.6 L,",754,5.5.3,0.1.0
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t4,phrase,replace hydraulic seal kit,True,True,True,True,96.09,95.8,4,replace hydraulic seal kit.,754,5.5.3,0.1.0
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t0,code,RQ-2024-4723,True,True,True,True,92.05,92.05,1,RQ-2024-4723,770,5.5.3,0.1.0
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t1,date,26 Apr 2025,True,True,True,True,93.71,89.66,3,26 Apr 2025,770,5.5.3,0.1.0
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t2,quantity,429 psi,True,True,True,True,96.16,96.16,2,429 psi,770,5.5.3,0.1.0
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t3,part_number,1950-99-742-6676,True,True,True,True,91.09,91.09,1,1950-99-742-6676,770,5.5.3,0.1.0
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t4,phrase,recheck battery voltage daily,True,True,True,True,96.17,95.88,4,recheck battery voltage daily.,770,5.5.3,0.1.0
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t0,code,TN-2026-1754,True,True,True,True,89.44,89.44,1,TN-2026-1754,865,5.5.3,0.1.0
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t1,date,23 May 2024,True,True,True,True,96.3,96.09,3,23 May 2024,865,5.5.3,0.1.0
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t2,part_number,8165-01-301-4317,True,True,True,True,92.31,92.31,1,8165-01-301-4317,865,5.5.3,0.1.0
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t3,quantity,95 N-m,True,True,True,True,92.02,91.74,2,95 N-m,865,5.5.3,0.1.0
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,96.27,95.4,4,inspect torque witness marks,865,5.5.3,0.1.0
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t0,date,2 Apr 2025,True,True,True,True,96.65,96.48,3,2 Apr 2025,772,5.5.3,0.1.0
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t1,code,DR-2025-8369,True,True,True,True,58.29,58.29,1,DR-2025-8369,772,5.5.3,0.1.0
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t2,part_number,6049-12-623-2361,True,True,True,True,92.77,92.77,1,6049-12-623-2361,772,5.5.3,0.1.0
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t3,quantity,87.6 kg,True,True,True,True,96.46,96.04,2,"87.6 kg,",772,5.5.3,0.1.0
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t4,phrase,verify alignment before road test,True,True,True,True,96.09,95.76,5,verify alignment before road test.,772,5.5.3,0.1.0
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t0,code,TN-2025-5357,True,True,True,True,91.25,91.25,1,TN-2025-5357,778,5.5.3,0.1.0
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t1,date,25 Jul 2026,True,True,True,True,94.8,94.39,3,25 Jul 2026,778,5.5.3,0.1.0
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t2,part_number,3792-14-029-9245,True,True,True,True,91.22,91.22,1,3792-14-029-9245,778,5.5.3,0.1.0
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t3,quantity,35.0 bar,True,True,True,True,96.52,96.13,2,35.0 bar,778,5.5.3,0.1.0
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,96.62,96.35,4,inspect torque witness marks.,778,5.5.3,0.1.0
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-2970,True,True,True,True,69.03,69.03,1,RQ-2025-2970,852,5.5.3,0.1.0
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t1,date,2026-01-10,True,True,True,True,96.34,96.34,1,2026-01-10,852,5.5.3,0.1.0
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t2,quantity,78 N-m,True,True,True,True,91.64,91.64,2,78 N-m,852,5.5.3,0.1.0
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t3,part_number,1736-12-747-3596,True,True,True,True,92.02,92.02,1,1736-12-747-3596,852,5.5.3,0.1.0
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t4,phrase,secure loose wiring harness,True,True,True,True,96.49,96.15,4,secure loose wiring harness,852,5.5.3,0.1.0
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t0,date,2026-04-07,True,True,True,True,95.58,95.58,1,2026-04-07,734,5.5.3,0.1.0
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t1,code,TN-2024-3434,True,True,True,True,75.99,75.99,1,TN-2024-3434,734,5.5.3,0.1.0
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t2,part_number,4239-12-608-3061,True,True,True,True,90.74,90.74,1,4239-12-608-3061,734,5.5.3,0.1.0
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t3,quantity,75.4 kg,True,True,True,True,95.44,95.01,2,"75.4 kg,",734,5.5.3,0.1.0
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t4,phrase,secure loose wiring harness,True,True,True,True,96.49,96.16,4,secure loose wiring harness.,734,5.5.3,0.1.0
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t0,code,RQ-2025-2319,True,True,True,True,92.82,92.82,1,RQ-2025-2319,723,5.5.3,0.1.0
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t1,date,2026-04-02,True,True,True,True,91.55,91.55,1,2026-04-02,723,5.5.3,0.1.0
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t2,part_number,2960-99-792-8890,True,True,True,True,91.45,91.45,1,2960-99-792-8890,723,5.5.3,0.1.0
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t3,quantity,61.7 mm,True,True,True,True,69.17,42.37,2,61.7 mm,723,5.5.3,0.1.0
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t4,phrase,verify alignment before road test,True,True,True,True,96.44,96.08,5,verify alignment before road test.,723,5.5.3,0.1.0
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t0,code,DR-2026-9216,True,True,True,True,61.74,61.74,1,DR-2026-9216,766,5.5.3,0.1.0
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t1,date,8 Nov 2024,True,True,True,True,95.96,95.35,3,8 Nov 2024,766,5.5.3,0.1.0
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t2,quantity,108 N-m,True,True,True,True,91.75,91.3,2,108 N-m,766,5.5.3,0.1.0
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t3,part_number,4338-12-213-7368,True,True,True,True,92.48,92.48,1,4338-12-213-7368,766,5.5.3,0.1.0
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,96.27,95.4,4,inspect torque witness marks,766,5.5.3,0.1.0
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t0,date,2025-06-08,True,True,True,True,96.21,96.21,1,2025-06-08,674,5.5.3,0.1.0
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t1,code,DR-2024-3682,True,True,True,True,53.14,53.14,1,DR-2024-3682,674,5.5.3,0.1.0
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t2,part_number,8471-12-174-8127,True,True,True,True,92.06,92.06,1,8471-12-174-8127,674,5.5.3,0.1.0
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t3,quantity,398 A,True,True,True,True,96.64,96.56,2,"398 A,",674,5.5.3,0.1.0
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t4,phrase,retest after thermal soak,True,True,True,True,96.6,96.34,4,retest after thermal soak.,674,5.5.3,0.1.0
