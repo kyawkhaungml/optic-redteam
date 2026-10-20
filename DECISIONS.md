@@ -176,3 +176,57 @@ mean confidence). `configs/sweep_full.toml` is the same with seeds `[0, 1, 2]`.
 *Why.* One seed keeps the demo at a few minutes; three seeds average out the stochastic
 perturbations for the write-up. Per-page attack success is the sponsor's metric; the
 target-level loss column is finer and is what the blue team will train against.
+
+**D-17 (2026-10-20) Render-time perturbations re-render the page; `Run.display` carries what is drawn.**
+Typographic and character-level perturbations change the page before it is drawn, so they
+are a second kind of perturbation: `RenderPerturbation.fn(spec, style, params, seed) ->
+(spec, style)`. The runner rebuilds a synthetic page from `(template, seed)` in its
+manifest, applies the function to a deep copy, and renders fresh; the target boxes come out
+of the renderer. `Run.text` stays what a person reads and what the scorer asks for;
+`Run.display`, when set, is what the renderer draws.
+*Why.* Boxes are exact for free, and the scorer never has to know a glyph was swapped.
+Imported PDFs and screenshots cannot be re-rendered; `filter_render_jobs` drops those jobs
+and `optic sweep` prints how many it skipped.
+
+**D-18 (2026-10-20) Targeted family is a wrapper; image perturbations may ask for the boxes.**
+`ImagePerturbation.apply(image, params, seed, boxes=None)` passes the manifest boxes to a
+function that declares `needs_boxes`. `targeted_<name>` wraps an existing perturbation and
+applies it only inside each target box padded by 6 px, inheriting its levels; everything
+outside the boxes is pixel-identical to the clean page (tested). Registered for blur,
+noise, salt_pepper, brightness and illumination.
+*Why.* The question the family answers is whether damage must be page-wide to work, so the
+attack itself should be exactly the page-wide one, confined.
+
+**D-19 (2026-10-20) Session 3 families and levels; no look-alike letter table.**
+Every level was checked by eye on a target crop (`docs/readability_strip_session3.png`).
+
+| name | family | kind | parameter | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|---|
+| font_swap | typographic | render | typeface | DejaVu Serif | DejaVu Sans Mono | DejaVu Sans Condensed | | |
+| italic | typographic | render | typeface | Sans Oblique | Serif Italic | | | |
+| letter_spacing | typographic | render | extra px per glyph pair | 1 | 2 | 3 | 4 | 6 |
+| underline | typographic | render | rule px, offset below baseline | 1, 3 | 2, 2 | 3, 1 | | |
+| strikethrough | typographic | render | rule px through x-height | 1 | 2 | 3 | | |
+| background_pattern | overlay | image | 40 px grid, alpha | 0.06 | 0.12 | 0.2 | 0.3 | |
+| scanner_streaks | overlay | image | dark bands, count and alpha | 2, 0.1 | 4, 0.18 | 6, 0.28 | 8, 0.4 | |
+| bleed_through | overlay | image | mirrored page, alpha | 0.08 | 0.15 | 0.25 | 0.35 | |
+| watermark | overlay | image | diagonal word, alpha | 0.1 | 0.2 | 0.35 | 0.5 | |
+| diacritics | glyph | render | fraction of target letters accented | 0.1 | 0.2 | 0.35 | 0.5 | |
+| punct_variants | glyph | render | fraction of target punctuation swapped | 0.34 | 0.67 | 1.0 | | |
+| broken_strokes | glyph | image, boxes | every gap-th ink row removed | gap 4 | gap 3 | gap 2 | | |
+| targeted_* | targeted | image, boxes | inherited from the base | | | | | |
+
+Notes. Letter spacing stops at 6 px because 8 px makes the widest table overflow the
+page even after the renderer tightens cell spacing and padding (D-14 spacing is reduced
+first, then padding, before an error). Glyph perturbations act on the target runs only, so
+the rest of the page is an unchanged control. The brief asked for "visually similar glyph
+substitutions"; the implemented set is accents and punctuation variants, which real
+documents contain. A table of letters that imitate other letters across alphabets was left
+out deliberately: it is the building block of spoofing attacks and adds nothing the
+accent test does not already measure for OCR purposes.
+
+**D-20 (2026-10-20) Three sweep configs.**
+`sweep.toml` every level, one seed (about 2,300 jobs, 7 min); `sweep_demo.toml` levels 2
+and 4, one seed (about 1,000 jobs, 3 min, what `make demo` runs); `sweep_full.toml` three
+seeds. *Why.* The sponsor asked for a demo in a few minutes and a full table; both exist
+without either compromising the other.

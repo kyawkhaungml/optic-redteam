@@ -1,8 +1,13 @@
-# Demo sweep: every registered perturbation at every level, one seed per cell.
-# 20 pages x 52 cells x 1 seed = 1040 OCR runs, a few minutes on a laptop.
+# Full sweep: every registered perturbation at every level, one seed per cell.
+# 20 pages x 116 cells = 2,320 OCR jobs, about 7 minutes on a laptop. Render-time
+# perturbations (typographic, diacritics, punct_variants) run on synthetic pages only.
 [sweep]
 perturbations = ["rotate", "skew", "warp",
                  "blur", "noise", "salt_pepper", "jpeg", "downscale",
-                 "contrast", "brightness", "illumination"]
-intensities = "all"     # or an explicit list such as [1, 3, 5]
+                 "contrast", "brightness", "illumination",
+                 "font_swap", "italic", "letter_spacing", "underline", "strikethrough",
+                 "background_pattern", "scanner_streaks", "bleed_through", "watermark",
+                 "diacritics", "punct_variants", "broken_strokes",
+                 "targeted_blur", "targeted_noise", "targeted_salt_pepper", "targeted_brightness", "targeted_illumination"]
+intensities = "all"
 seeds = [0]

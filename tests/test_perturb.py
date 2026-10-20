@@ -3,13 +3,16 @@ import pytest
 
 from optic_redteam import perturb
 
-STOCHASTIC = {"rotate", "skew", "warp", "noise", "salt_pepper", "illumination"}
+STOCHASTIC = {"rotate", "skew", "warp", "noise", "salt_pepper", "illumination", "scanner_streaks", "watermark", "bleed_through"}
 GEOMETRIC = {"rotate", "skew", "warp"}
 
 
 def _cases():
-    for name in perturb.names():
+    """Plain image perturbations. Render-time and box-scoped ones are covered in test_perturb3."""
+    for name in perturb.names(kind="image"):
         p = perturb.get(name)
+        if p.needs_boxes:
+            continue
         for lvl in sorted(p.levels):
             yield pytest.param(name, lvl, id=f"{name}-L{lvl}")
 
@@ -77,7 +80,7 @@ def test_geometric_boxes_follow_the_ink(name, rendered_pages):
 
 def test_identity_boxes_for_non_geometric(rendered_pages):
     _, man = rendered_pages[0]
-    for name in perturb.names():
+    for name in perturb.names(kind="image"):
         if name in GEOMETRIC:
             continue
         p = perturb.get(name)

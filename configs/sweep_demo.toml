@@ -1,0 +1,13 @@
+# Demo sweep: every perturbation at two levels (a middle and a strong one), one seed.
+# About 1,000 jobs, 3 minutes. Perturbations with fewer than four levels run at the
+# levels they have in this list.
+[sweep]
+perturbations = ["rotate", "skew", "warp",
+                 "blur", "noise", "salt_pepper", "jpeg", "downscale",
+                 "contrast", "brightness", "illumination",
+                 "font_swap", "italic", "letter_spacing", "underline", "strikethrough",
+                 "background_pattern", "scanner_streaks", "bleed_through", "watermark",
+                 "diacritics", "punct_variants", "broken_strokes",
+                 "targeted_blur", "targeted_noise", "targeted_salt_pepper", "targeted_brightness", "targeted_illumination"]
+intensities = [2, 4]
+seeds = [0]

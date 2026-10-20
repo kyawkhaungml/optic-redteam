@@ -139,7 +139,7 @@ def sweep(
     import time as _time
 
     from .report import attack_success_table, render_text_table
-    from .run import Job, list_page_ids, load_sweep_config, plan_jobs, run_jobs, write_csv
+    from .run import Job, filter_render_jobs, list_page_ids, load_sweep_config, plan_jobs, run_jobs, write_csv
 
     ids = list_page_ids(pages)
     if not ids:
@@ -147,16 +147,24 @@ def sweep(
         raise typer.Exit(2)
     cfg = load_sweep_config(config)
     jobs = plan_jobs(ids, cfg, only_perturbations=perturbation or None, only_intensities=intensity or None)
+    jobs, skipped = filter_render_jobs(jobs, pages)
+    if skipped:
+        typer.echo(f"skipped {skipped} render-time jobs on imported pages (only synthetic pages can be re-rendered)")
     if include_baseline:
         jobs = [Job(page_id=i) for i in ids] + jobs
     typer.echo(f"{len(jobs)} jobs over {len(ids)} pages; attacked PNGs -> {attacked}")
     t0 = _time.perf_counter()
     rows = []
-    for k, r in enumerate(run_jobs(jobs, pages, attacked_dir=attacked, workers=workers or None), 1):
+    errors: list[str] = []
+    for k, r in enumerate(run_jobs(jobs, pages, attacked_dir=attacked, workers=workers or None, errors=errors), 1):
         rows.extend(r)
         if k % 50 == 0 or k == len(jobs):
             typer.echo(f"  {k}/{len(jobs)}  {(_time.perf_counter() - t0):.0f}s")
     n = write_csv(rows, out)
+    if errors:
+        typer.echo(f"\n{len(errors)} job(s) failed and were left out of the table:", err=True)
+        for e in errors[:10]:
+            typer.echo(f"  {e}", err=True)
     typer.echo("")
     typer.echo(render_text_table(attack_success_table(rows)))
     typer.echo(f"\nwrote {n} rows to {out}  ({_time.perf_counter() - t0:.0f}s, tesseract {rows[0].tesseract_version})")
@@ -195,7 +203,7 @@ def list_perturbations() -> None:
 
     for name in perturb.names():
         p = perturb.get(name)
-        typer.echo(f"{name:20s} family={p.family:12s} levels={sorted(p.levels) or '-'}  {p.doc}")
+        typer.echo(f"{name:22s} {p.kind:6s} family={p.family:12s} levels={sorted(p.levels) or '-'}  {p.doc}")
 
 
 @app.command()

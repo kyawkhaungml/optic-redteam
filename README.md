@@ -16,7 +16,8 @@ brew install tesseract      # one-time; the only non-Python dependency
 make setup                  # venv on python3.13, installs the package as `optic`
 make test
 make baseline               # 20 clean pages -> Tesseract -> pass/fail gate
-make sweep                  # every perturbation x level on 20 pages, prints the table
+make sweep                  # every perturbation x level on 20 pages (~7 min), prints the table
+make sweep-demo             # two levels per perturbation (~3 min)
 ```
 
 `make baseline` ends with a table like this (Tesseract 5.5.3, Apple M-series laptop,
@@ -45,8 +46,12 @@ own threading disabled, so the same page always gives the same text.
 2. **Perturb** (`perturb/`): each perturbation is a pure function
    `(image, params, seed) -> image` with documented intensity levels (DECISIONS D-15).
    Geometric: rotate, skew, warp. Degradation: blur, noise, salt-and-pepper, JPEG,
-   downscale. Lighting: contrast, brightness, uneven illumination. Session 3 adds
-   typographic, overlay, character-level and targeted families.
+   downscale. Lighting: contrast, brightness, uneven illumination. Typographic: font swap,
+   italic, letter spacing, underline, strikethrough (these re-render the page, so they
+   apply to generated pages only). Overlay: background pattern, scanner streaks,
+   bleed-through, watermark. Character-level: diacritics, punctuation variants, broken
+   strokes. Targeted: blur, noise, specks, fade or shading applied only inside the target
+   boxes. 28 perturbations, 116 (perturbation, level) cells.
    `optic list-perturbations` shows what is registered;
    `docs/readability_strip_session2.png` shows one target at every level.
 3. **OCR** (`ocr.py`): one Tesseract call per page, `--oem 1 --psm 3`, returning the page
@@ -89,7 +94,23 @@ Three things worth knowing before reading the numbers:
 - **Fading causes hallucination, not loss.** Faded `WO-2026-8940` comes back as
   `W0O-2026-8940` with the confidence halved.
 
-Disk note: `make sweep` writes about 1,000 attacked PNGs (roughly 800 MB, since noisy
+Session 3 added four families (full table in `docs/sweep_session3.txt`):
+
+| perturbation | result |
+|---|---|
+| strikethrough | 100% at a 1 px rule; the page is still perfectly readable |
+| underline | harmless at 1 px, 100% once the rule touches the descenders |
+| letter spacing | 100% strict at 6 px but 5% lenient: the gaps are read as spaces, the letters survive |
+| broken strokes (targets only) | 100% at every level |
+| diacritics (targets only) | 65% with one letter in ten accented |
+| punctuation variants (targets only) | 100% strict, 0% lenient: a hyphen variant is read as something else |
+| bleed-through | 65% at a quarter opacity |
+| scanner streaks, watermark | harmless until the top level |
+| background grid, italics, serif font | harmless at every level |
+| targeted fade / shading | far worse than page-wide: fading only the target box loses every page from level 4, where page-wide fade loses 10% |
+| targeted noise | far milder than page-wide: local grain does not break the layout stage |
+
+Disk note: `make sweep` writes about 2,300 attacked PNGs (roughly 800 MB, since noisy
 images compress badly). They are gitignored; `make clean` removes them.
 
 ## Walkthrough video
@@ -145,4 +166,6 @@ DECISIONS.md       every design decision, dated, with the reason
 Session 1 done: scaffold, generator with manifests, PDF import, OCR wrapper, scorer,
 runner, baseline gate at 100%.
 Session 2 done: eleven perturbations in three families, `optic sweep`, attack-success
-table. Next: typographic, overlay, character-level and targeted families.
+table.
+Session 3 done: typographic, overlay, character-level and targeted families, 28
+perturbations in all, `optic import-image`. Next: Markdown report, contact sheet, `make demo`.

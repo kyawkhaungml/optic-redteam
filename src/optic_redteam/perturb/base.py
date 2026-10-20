@@ -13,6 +13,7 @@ level 3 means in degrees.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import copy
 import zlib
 from typing import Any, Callable, Protocol
 
@@ -58,17 +59,27 @@ class Perturbation(Protocol):
 
 @dataclass
 class ImagePerturbation:
-    """Wraps a pure function as a registered perturbation."""
+    """Wraps a pure function on pixels as a registered perturbation.
+
+    `fn(image, params, seed)`; set `needs_boxes=True` for `fn(image, params, seed, boxes)`
+    (the targeted family), where `boxes` are the manifest's target boxes."""
     name: str
     family: str
-    fn: ApplyFn
+    fn: Callable[..., np.ndarray]
     levels: dict[int, Params] = field(default_factory=dict)
     box_fn: BoxFn = identity_boxes
     doc: str = ""
+    needs_boxes: bool = False
+    kind: str = "image"
 
-    def apply(self, image: np.ndarray, params: Params, seed: int) -> np.ndarray:
+    def apply(self, image: np.ndarray, params: Params, seed: int, boxes: list[Box] | None = None) -> np.ndarray:
         _check_image(image)
-        out = self.fn(image, params, seed)
+        if self.needs_boxes:
+            if boxes is None:
+                raise ValueError(f"{self.name} needs the target boxes")
+            out = self.fn(image, params, seed, boxes)
+        else:
+            out = self.fn(image, params, seed)
         _check_image(out)
         return out
 
@@ -88,25 +99,54 @@ def _check_image(img: np.ndarray) -> None:
         raise TypeError(f"expected uint8 HxWx3 RGB array, got {getattr(img, 'dtype', None)} {getattr(img, 'shape', None)}")
 
 
-_REGISTRY: dict[str, ImagePerturbation] = {}
+@dataclass
+class RenderPerturbation:
+    """A perturbation applied before rendering: `fn(spec, style, params, seed) -> (spec, style)`.
+
+    Only synthetic pages can be re-rendered, so the runner skips these on imported pages.
+    The spec is deep-copied before `fn` sees it, so `fn` may edit it freely."""
+    name: str
+    family: str
+    fn: Callable[..., tuple[Any, Any]]
+    levels: dict[int, Params] = field(default_factory=dict)
+    doc: str = ""
+    kind: str = "render"
+    needs_boxes: bool = False
+
+    def apply(self, spec: Any, style: Any, params: Params, seed: int) -> tuple[Any, Any]:
+        return self.fn(copy.deepcopy(spec), style, params, seed)
+
+    def transform_boxes(self, boxes: list[Box], params: Params, shape: tuple[int, int], seed: int) -> list[Box]:
+        return list(boxes)   # boxes come from the re-render, never from here
+
+    def params_for(self, intensity: int) -> Params:
+        if intensity == 0:
+            return {}
+        if intensity not in self.levels:
+            raise KeyError(f"{self.name}: no level {intensity}; have {sorted(self.levels)}")
+        return dict(self.levels[intensity])
 
 
-def register(p: ImagePerturbation) -> ImagePerturbation:
+AnyPerturbation = ImagePerturbation | RenderPerturbation
+_REGISTRY: dict[str, AnyPerturbation] = {}
+
+
+def register(p: AnyPerturbation) -> AnyPerturbation:
     if p.name in _REGISTRY:
         raise ValueError(f"perturbation {p.name!r} already registered")
     _REGISTRY[p.name] = p
     return p
 
 
-def get(name: str) -> ImagePerturbation:
+def get(name: str) -> AnyPerturbation:
     try:
         return _REGISTRY[name]
     except KeyError:
         raise KeyError(f"unknown perturbation {name!r}; known: {sorted(_REGISTRY)}") from None
 
 
-def names() -> list[str]:
-    return sorted(_REGISTRY)
+def names(kind: str | None = None) -> list[str]:
+    return sorted(n for n, p in _REGISTRY.items() if kind is None or p.kind == kind)
 
 
 def rng_for(seed: int, name: str) -> np.random.Generator:

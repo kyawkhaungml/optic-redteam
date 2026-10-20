@@ -19,8 +19,13 @@ TARGET_KINDS = ("part_number", "quantity", "date", "code", "phrase")
 
 @dataclass
 class Run:
-    text: str
+    text: str                   # what a person reads; the manifest records this
     target: str | None = None   # one of TARGET_KINDS, or None for filler text
+    display: str | None = None  # what is actually drawn, when a glyph perturbation differs from text
+
+    @property
+    def drawn(self) -> str:
+        return self.display if self.display is not None else self.text
 
 
 @dataclass

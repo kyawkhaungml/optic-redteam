@@ -44,6 +44,9 @@ class RenderStyle:
     letter_spacing: int = 0      # extra px between glyphs (reserved for Session 3)
     word_spacing: float = 1.0    # multiplier on the font's space width in prose
     cell_word_spacing: float = 2.0   # same, inside table cells (DECISIONS D-14)
+    underline_px: int = 0        # typographic perturbations (Session 3)
+    underline_offset: int = 2    # px below the baseline
+    strike_px: int = 0
     cell_pad: int = 18           # see DECISIONS D-13: text must sit clear of grid lines
     grid_px: int = 1
     font_regular: str = "DejaVuSans.ttf"
@@ -103,7 +106,7 @@ class _Layout:
             if run.target:
                 tidx = len(self.target_runs)
                 self.target_runs.append(run)
-            for piece in re.split(r"(\s+)", run.text):
+            for piece in re.split(r"(\s+)", run.drawn):
                 if not piece:
                     continue
                 if piece.isspace():
@@ -135,7 +138,16 @@ class _Layout:
             if frag.target_idx is not None:
                 box = Box(*[int(round(v)) for v in bbox])
                 self.target_tokens.setdefault(frag.target_idx, []).append(Token(frag.text, box))
-            x += self._len(frag.text, font)
+            width = self._len(frag.text, font)
+            if self.style.underline_px or self.style.strike_px:
+                ascent, _descent = font.getmetrics()
+                if self.style.underline_px:
+                    yy = y + ascent + self.style.underline_offset
+                    self.draw.line([(x, yy), (x + width, yy)], fill=self.style.text_color, width=self.style.underline_px)
+                if self.style.strike_px:
+                    yy = y + ascent - int(round(font.size * 0.3))
+                    self.draw.line([(x, yy), (x + width, yy)], fill=self.style.text_color, width=self.style.strike_px)
+            x += width
         return x
 
     def _draw_line(self, words: list[_Word], x: float, y: int, font: ImageFont.FreeTypeFont) -> float:
@@ -194,10 +206,13 @@ class _Layout:
         chunks: list[list[Run]] = [[]]
         for run in b.runs:
             parts = run.text.split("\n")
+            dparts = run.display.split("\n") if run.display is not None else [None] * len(parts)
+            if len(dparts) != len(parts):            # a display string with different line breaks
+                dparts = [run.display] + [None] * (len(parts) - 1)
             for k, part in enumerate(parts):
                 if k:
                     chunks.append([])
-                chunks[-1].append(Run(part, run.target if k == 0 or len(parts) == 1 else None))
+                chunks[-1].append(Run(part, run.target if k == 0 or len(parts) == 1 else None, display=dparts[k]))
         for runs in chunks:
             for line in self._wrap(self._words(runs), font, max_w):
                 self._newline_if_needed(self.line_h)
@@ -217,13 +232,35 @@ class _Layout:
     def _table_body(self, b: Table, reg, bold, pad: int, grid: int) -> None:
         n_cols = max(len(r) for r in b.rows)
         cell_words = [[self._words([c]) for c in row] for row in b.rows]
-        widths = [0.0] * n_cols
-        for r_i, row in enumerate(cell_words):
-            font = bold if (b.header and r_i == 0) else reg
-            for c_i, words in enumerate(row):
-                w = sum(self._word_width(wd, font) for wd in words) + self._space(font) * max(len(words) - 1, 0)
-                widths[c_i] = max(widths[c_i], w + 2 * pad)
         avail = self.style.width - 2 * self.style.margin
+
+        def measure(ws: float) -> list[float]:
+            self._ws = ws
+            widths = [0.0] * n_cols
+            for r_i, row in enumerate(cell_words):
+                font = bold if (b.header and r_i == 0) else reg
+                for c_i, words in enumerate(row):
+                    w = sum(self._word_width(wd, font) for wd in words) + self._space(font) * max(len(words) - 1, 0)
+                    widths[c_i] = max(widths[c_i], w + 2 * pad)
+            return widths
+
+        # a wide typeface or wide tracking (Session 3) can overflow: tighten the cell word
+        # spacing, then the padding, before giving up, as a typesetter would
+        widths = measure(self.style.cell_word_spacing)
+        for ws, p in ((1.4, pad), (1.0, pad), (1.0, 8), (1.0, 4)):
+            if sum(widths) <= avail:
+                break
+            pad = p
+            widths = measure(ws)
+        # still too wide (a wide face or tracking on a long row): set this table smaller,
+        # as a typesetter would, down to 70% of the body size
+        scale = 1.0
+        while sum(widths) > avail and scale > 0.7:
+            scale -= 0.05
+            px = max(8, int(round(self.style.font_px * scale)))
+            reg = ImageFont.truetype(str(self.style.font_path(self.style.font_regular)), px)
+            bold = ImageFont.truetype(str(self.style.font_path(self.style.font_bold)), px)
+            widths = measure(1.0)
         if sum(widths) > avail:
             raise ValueError(f"table too wide: {sum(widths):.0f}px > {avail}px")
         row_h = self.line_h + 2 * pad

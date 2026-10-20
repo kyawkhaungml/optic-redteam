@@ -77,8 +77,18 @@ def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list
     p = perturb.get(job.perturbation)
     params = p.params_for(job.intensity)
     t0 = time.perf_counter()
-    attacked = p.apply(image, params, job.seed) if job.intensity else image
-    boxes = p.transform_boxes(manifest.boxes, params, attacked.shape[:2], job.seed)
+    if job.intensity and p.kind == "render":
+        # re-render the page with the perturbed spec/style; boxes come out of the renderer
+        if manifest.source.get("kind") != "synthetic":
+            raise ValueError(f"{job.perturbation} is a render-time perturbation; page {job.page_id} "
+                             f"was imported ({manifest.source.get('kind')}) and cannot be re-rendered")
+        from .generate import RenderStyle, make_spec, render_page
+        spec, style = p.apply(make_spec(manifest.source["template"], manifest.seed), RenderStyle(), params, job.seed)
+        attacked, manifest = render_page(spec, style, manifest.page_id, manifest.seed, image_name=manifest.image)
+        boxes = manifest.boxes
+    else:
+        attacked = p.apply(image, params, job.seed, manifest.boxes) if job.intensity else image
+        boxes = p.transform_boxes(manifest.boxes, params, attacked.shape[:2], job.seed)
     if attacked_dir is not None and job.intensity:
         from .generate.render import save_png
         out = Path(attacked_dir) / job.perturbation / f"i{job.intensity}"
@@ -105,29 +115,37 @@ def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list
     return rows
 
 
-def _run_job_tuple(args: tuple[Job, str, str | None]) -> list[ResultRow]:
+def _run_job_tuple(args: tuple[Job, str, str | None]) -> tuple[list[ResultRow], str | None]:
     job, pages_dir, attacked_dir = args
-    return run_job(job, Path(pages_dir), None if attacked_dir is None else Path(attacked_dir))
+    try:
+        return run_job(job, Path(pages_dir), None if attacked_dir is None else Path(attacked_dir)), None
+    except Exception as e:  # noqa: BLE001 - one bad job must not kill a 2,000-job sweep
+        return [], f"{job.run_id}: {type(e).__name__}: {e}"
 
 
 def run_jobs(jobs: Iterable[Job], pages_dir: Path, attacked_dir: Path | None = None,
-             workers: int | None = None, progress=None) -> Iterator[list[ResultRow]]:
-    """Run jobs in a process pool, yielding each job's rows as it finishes (ordered)."""
+             workers: int | None = None, progress=None, errors: list[str] | None = None) -> Iterator[list[ResultRow]]:
+    """Run jobs in a process pool, yielding each job's rows as it finishes (ordered).
+    A job that raises yields no rows; its message is appended to `errors` when given."""
     jobs = list(jobs)
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
     args = [(j, str(pages_dir), None if attacked_dir is None else str(attacked_dir)) for j in jobs]
+
+    def emit(result):
+        rows, err = result
+        if err is not None and errors is not None:
+            errors.append(err)
+        if progress:
+            progress(rows)
+        return rows
+
     if workers == 1:
         for a in args:
-            rows = _run_job_tuple(a)
-            if progress:
-                progress(rows)
-            yield rows
+            yield emit(_run_job_tuple(a))
         return
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for rows in pool.map(_run_job_tuple, args, chunksize=1):
-            if progress:
-                progress(rows)
-            yield rows
+        for result in pool.map(_run_job_tuple, args, chunksize=1):
+            yield emit(result)
 
 
 @dataclass
@@ -166,6 +184,25 @@ def plan_jobs(page_ids: Iterable[str], config: SweepConfig, *,
                 for pid in page_ids:
                     jobs.append(Job(page_id=pid, perturbation=name, intensity=lvl, seed=seed))
     return jobs
+
+
+def filter_render_jobs(jobs: list[Job], pages_dir: Path) -> tuple[list[Job], int]:
+    """Drop render-time jobs for pages that were imported (not synthetic). Returns (kept, dropped)."""
+    kinds: dict[str, str] = {}
+    kept: list[Job] = []
+    dropped = 0
+    for j in jobs:
+        p = perturb.get(j.perturbation)
+        if p.kind != "render" or j.intensity == 0:
+            kept.append(j)
+            continue
+        if j.page_id not in kinds:
+            kinds[j.page_id] = str(Manifest.load(Path(pages_dir) / f"{j.page_id}.json").source.get("kind", ""))
+        if kinds[j.page_id] == "synthetic":
+            kept.append(j)
+        else:
+            dropped += 1
+    return kept, dropped
 
 
 def list_page_ids(pages_dir: Path) -> list[str]:

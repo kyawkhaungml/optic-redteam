@@ -5,7 +5,7 @@ BIN := $(VENV)/bin
 SEED ?= 0
 N ?= 20
 
-.PHONY: setup check-tesseract test generate baseline sweep demo demo-assets demo-video demo-open clean
+.PHONY: setup check-tesseract test generate baseline sweep sweep-demo demo demo-assets demo-video demo-open clean
 
 setup: $(VENV)/.installed check-tesseract
 
@@ -32,7 +32,10 @@ baseline: generate
 sweep: generate
 	$(BIN)/optic sweep --config configs/sweep.toml --pages data/clean --out data/results/sweep.csv --attacked data/attacked
 
-demo: sweep   # Session 4 adds the Markdown report and contact sheet
+sweep-demo: generate
+	$(BIN)/optic sweep --config configs/sweep_demo.toml --pages data/clean --out data/results/sweep_demo.csv --attacked data/attacked
+
+demo: sweep-demo   # Session 4 adds the Markdown report and contact sheet
 
 demo-assets: setup
 	$(BIN)/python demo/build_assets.py

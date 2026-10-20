@@ -1,8 +1,11 @@
-# Full sweep: three seeds per cell so stochastic perturbations (noise, salt_pepper,
-# rotation sign, warp phase, illumination direction) are averaged. About 3x the demo time.
+# Full study: three seeds per cell so stochastic perturbations are averaged. About 3x the demo.
 [sweep]
 perturbations = ["rotate", "skew", "warp",
                  "blur", "noise", "salt_pepper", "jpeg", "downscale",
-                 "contrast", "brightness", "illumination"]
+                 "contrast", "brightness", "illumination",
+                 "font_swap", "italic", "letter_spacing", "underline", "strikethrough",
+                 "background_pattern", "scanner_streaks", "bleed_through", "watermark",
+                 "diacritics", "punct_variants", "broken_strokes",
+                 "targeted_blur", "targeted_noise", "targeted_salt_pepper", "targeted_brightness", "targeted_illumination"]
 intensities = "all"
 seeds = [0, 1, 2]
