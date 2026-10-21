@@ -57,12 +57,24 @@ def main() -> None:
     } for t in manifest["targets"]]
 
     textures = {"clean": export_texture(clean_png, "clean")}
+    boxes: dict[str, list[list[float]]] = {}      # per texture: target boxes on that page, normalised
     for name, levels in texture_plan().items():
         for lvl in levels:
             src = attacked / name / f"i{lvl}" / f"{PAGE}_s{SEED}.png"
             if not src.exists():
                 fail(f"{src} missing. Run `make sweep` first.")
-            textures[f"{name}_{lvl}"] = export_texture(src, f"{name}_{lvl}")
+            key = f"{name}_{lvl}"
+            textures[key] = export_texture(src, key)
+            mpath = src.with_suffix(".json")
+            if mpath.exists():
+                am = json.loads(mpath.read_text())
+                aw, ah = am["width"], am["height"]
+                boxes[key] = [[t["bbox"][0] / aw, t["bbox"][1] / ah, t["bbox"][2] / aw, t["bbox"][3] / ah] for t in am["targets"]]
+    sheet_src = ROOT / "data" / "results" / "contact_sheet.png"
+    if not sheet_src.exists():
+        sheet_src = ROOT / "docs" / "contact_sheet.png"
+    if sheet_src.exists():
+        textures["contact_sheet"] = export_texture(sheet_src, "contact_sheet")
 
     rows = list(csv.DictReader(sweep_csv.open(encoding="utf-8")))
 
@@ -108,6 +120,7 @@ def main() -> None:
         "page": {"id": PAGE, "template": manifest["source"]["template"], "width": W, "height": H},
         "targets": targets,
         "textures": textures,
+        "boxes": boxes,
         "readouts": readouts,
         "cells": [c for c in cells if c["name"] != "none"],
         "baseline": {"pages": n_pages, "pass_strict": 1.0 - baseline["strict"], "tesseract": tess},

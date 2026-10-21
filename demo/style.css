@@ -65,3 +65,5 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; f
 #term-body { margin: 0; padding: 16px 22px; font-family: var(--mono); font-size: 16.5px; line-height: 1.45; color: #d7e0f2; white-space: pre; }
 #term-body .p { color: var(--cyan); } #term-body .dim { color: var(--dim); } #term-body .hot { color: var(--red); } #term-body .ok { color: var(--green); }
 #term-body .cur { display: inline-block; width: 9px; height: 18px; background: var(--cyan); vertical-align: -3px; }
+
+.lbl.rot { transform: translate(-50%, -50%) rotate(-55deg); transform-origin: center; font-size: 13px; color: var(--dim); }

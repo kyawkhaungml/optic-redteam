@@ -1,6 +1,6 @@
 # Voice-over script: Optic red-team walkthrough
 
-Total about 171 s. Speak at a relaxed pace, roughly 2.2 words per second; each block is
+Total about 247 s (4:07). Speak at a relaxed pace, roughly 2.2 words per second; each block is
 timed to its scene with a little slack at the end. The caption line is what appears on
 screen; the spoken lines go underneath. Every number quoted is from `docs/sweep_session2.txt`.
 
@@ -11,12 +11,17 @@ screen; the spoken lines go underneath. Every number quoted is from `docs/sweep_
 | 3 | 0:20-0:34 | One command |
 | 4 | 0:34-0:48 | The run |
 | 5 | 0:48-0:59 | Baseline |
-| 6 | 0:59-1:13 | Family 1: geometric |
-| 7 | 1:13-1:41 | Family 2: degradation |
-| 8 | 1:41-1:57 | Family 3: lighting |
-| 9 | 1:57-2:15 | Most damaging |
-| 10 | 2:15-2:37 | Results |
-| 11 | 2:37-2:51 | Next |
+| 6 | 0:59-1:13 | Family 1 of 7: geometric |
+| 7 | 1:13-1:35 | Family 2 of 7: degradation |
+| 8 | 1:35-1:48 | Family 3 of 7: lighting |
+| 9 | 1:48-2:10 | Family 4 of 7: typographic |
+| 10 | 2:10-2:28 | Family 5 of 7: overlay |
+| 11 | 2:28-2:41 | Family 6 of 7: character-level |
+| 12 | 2:41-3:01 | Family 7 of 7: targeted |
+| 13 | 3:01-3:19 | Most damaging |
+| 14 | 3:19-3:39 | Results |
+| 15 | 3:39-3:53 | The report |
+| 16 | 3:53-4:07 | Next |
 
 ## 1. Red team (0:00)
 Caption: *Can a document a person reads still fool the machine?*
@@ -43,32 +48,57 @@ Caption: *Clean pages pass at 100%. Every attack number is measured against that
 
 > First, the clean pages. Tesseract reads every target on all twenty pages, and a page passes only if all five targets survive, exactly. That one hundred percent baseline is the gate. If it ever slips, the attack numbers mean nothing.
 
-## 6. Family 1: geometric (0:59)
+## 6. Family 1 of 7: geometric (0:59)
 Caption: *Geometric: the page moves, the ink stays sharp. Rotate 45%, shear 0%, curl 45%.*
 
-> Three families of attacks. First, geometric: the page moves but the ink stays sharp. Rotate it by three degrees and forty-five percent of pages lose a target. Shear it, and nothing happens. Curl it like a page that would not lie flat, and again forty-five percent.
+> Seven families of attacks. First, geometric: the page moves but the ink stays sharp. Rotate it by three degrees and forty-five percent of pages lose a target. Shear it, and nothing happens. Curl it, and again forty-five percent.
 
-## 7. Family 2: degradation (1:13)
+## 7. Family 2 of 7: degradation (1:13)
 Caption: *Degradation: blur, noise, specks, JPEG, resolution. Noise reaches 100%; JPEG never passes 5%.*
 
-> Second, degradation: what copying, scanning and re-sharing do to a page. Blur is harmless until it suddenly is not. Noise, fine grain over the page, is the most destructive attack we have: at the third level Tesseract loses every page, and soon returns no words at all. Specks come back as stray punctuation. JPEG compression and lost resolution barely register.
+> Second, degradation: what copying and scanning do to a page. Blur is harmless until suddenly it is not. Noise is the worst of this family: at the third level Tesseract loses every page, and soon returns no words at all. Specks come back as punctuation. JPEG and lost resolution barely register.
 
-## 8. Family 3: lighting (1:41)
+## 8. Family 3 of 7: lighting (1:35)
 Caption: *Lighting: contrast, brightness, shading. Contrast does nothing; a lamp from one side reaches 90%.*
 
-> Third, lighting. Washing out the contrast does nothing; Tesseract re-stretches it. Fading the ink makes it invent characters. And a shading gradient from one edge, like a desk lamp, drops whole phrases from the output. Not misread. Gone. The layout stage decided that region was not text.
+> Third, lighting. Washing out the contrast does nothing. Fading the ink makes Tesseract invent characters. A shading gradient from one edge, like a desk lamp, drops whole phrases from the output before the recognizer ever sees them.
 
-## 9. Most damaging (1:57)
-Caption: *The four worst: noise 100%, salt pepper 100%, illumination 90%, blur 70%. Every one at a level a person reads without effort.*
+## 9. Family 4 of 7: typographic (1:48)
+Caption: *Typographic: typeface, italics, tracking, rules. A 1 px strikethrough costs 100%; italics cost 0%.*
 
-> Ranked from the data, the four most damaging attacks, each at the level where it does its worst. Noise, specks, shading, blur. Look at the pages. Every one is readable by a person. Every one is lost by the parser.
+> Fourth, typography. A serif or italic face changes nothing. Monospace costs a quarter of pages. Letter spacing fails strictly but passes leniently, because the gaps become spaces. And a one-pixel line through the text, or an underline touching the descenders, loses every page while a person reads straight through it.
 
-## 10. Results (2:15)
-Caption: *Eleven perturbations, fifty-two cells, one table. Contrast and JPEG are harmless; noise and shading are not.*
+## 10. Family 5 of 7: overlay (2:10)
+Caption: *Overlay: grid, streaks, bleed-through, watermark. Bleed-through reaches 65%; a faint grid costs 0%.*
 
-> All of it lands in one table. Eleven perturbations, up to five levels each, fifty-two cells, every number reproducible from the command you saw. Contrast, skew and JPEG compression barely matter. Blur, rotation, noise and shading matter a great deal, and the noise column goes to one hundred percent while the page is still readable.
+> Fifth, overlays. A faint grid behind the text does nothing, and a watermark barely matters. Dark scanner streaks are harmless until they are not. Text bleeding through from the back of a thin sheet costs two pages in three at a quarter opacity.
 
-## 11. Next (2:37)
-Caption: *Next: four more attack families. Then the blue team reads every page five ways and scores the disagreement.*
+## 11. Family 6 of 7: character-level (2:28)
+Caption: *Character-level, targets only: accents, punctuation variants, broken strokes. One accented letter in ten costs 65%.*
 
-> Next come four more attack families: typography, overlays, look-alike glyphs, and attacks aimed only at the target words. Then the blue team takes over: read every page five different ways, and treat disagreement as risk. Optic. Trust the Source.
+> Sixth, single characters, changed only inside the targets. Put an accent on one letter in ten and two thirds of pages fail. Swap a hyphen for its typographic cousin and every page fails strictly, none leniently. Break the strokes into dashes and nothing survives.
+
+## 12. Family 7 of 7: targeted (2:41)
+Caption: *Targeted: the same attacks confined to the target boxes. Fading only the box costs 100%; fading the whole page 15%.*
+
+> Seventh, the same attacks confined to the target boxes, with the rest of the page untouched. This is where the surprise is. Fading only the box loses every page, where fading the whole page loses fifteen percent: Tesseract sets its thresholds from the page, so a locally faint region simply vanishes. An attacker needs to touch very little.
+
+## 13. Most damaging (3:01)
+Caption: *The four worst: broken strokes 100%, strikethrough 100%, punct variants 100%, noise 100%. Every one at a level a person reads without effort.*
+
+> Ranked from the data, the four most damaging attacks, each at the level where it first does its worst. Broken strokes. A strikethrough. A hyphen variant. Noise. Look at the pages. Every one is readable by a person. Every one is lost by the parser.
+
+## 14. Results (3:19)
+Caption: *Seven families, 28 perturbations, 119 cells, one table.*
+
+> All of it lands in one table: seven families, twenty-eight perturbations, one hundred and nineteen cells, every number reproducible from one command. Twenty-four cells lose every page. Forty-six lose none. The detector needs to know which is which.
+
+## 15. The report (3:39)
+Caption: *One command writes the report: ranking, the full table, a readability contact sheet, the method.*
+
+> One command writes the report. The ranking, the full table in strict and lenient form, the pass-fail definition and every level, and a contact sheet: one target cropped at every level of every attack, so anyone can confirm with their own eyes that the pages were still readable.
+
+## 16. Next (3:53)
+Caption: *Red team done. Next: a detector trained on these pages, and the blue team reading every page five ways.*
+
+> The red team is done. What the data points to next: a detector trained on these very pages, automatic targets so any document can be tested, and the blue team reading every page five ways and treating disagreement as risk. Optic. Trust the Source.
