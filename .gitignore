@@ -10,3 +10,5 @@ data/*
 .vscode/
 demo/assets/
 demo/out/
+concept/assets/
+concept/out/

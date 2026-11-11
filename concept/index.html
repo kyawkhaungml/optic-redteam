@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Optic concept trailer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 / S6: logo -->
+  <section id="s-logo" class="scene">
+    <div class="logo-wrap">
+      <img class="logo" src="logo.svg" alt="">
+      <div class="wordmark">Optic</div>
+    </div>
+    <div class="tagline">Trust the Source</div>
+    <div class="sub" id="logo-sub">A trust check for every document before it reaches your AI</div>
+  </section>
+
+  <!-- S2: problem -->
+  <section id="s-problem" class="scene">
+    <div class="flow">
+      <div class="docs" id="docs"></div>
+      <div class="pipe"><div class="pipe-fill" id="pipe-fill"></div></div>
+      <div class="sink">
+        <div class="sink-title">Your RAG pipeline</div>
+        <div class="sink-row">parse → chunk → embed → vector DB</div>
+      </div>
+    </div>
+    <div class="compare" id="compare">
+      <div class="cmp-card">
+        <div class="cmp-h">What a person sees</div>
+        <div class="cmp-line">Part number <b>5913-12-290-6263</b></div>
+        <div class="cmp-line">Torque <b>58 N-m</b></div>
+      </div>
+      <div class="cmp-arrow">≠</div>
+      <div class="cmp-card bad">
+        <div class="cmp-h">What the machine read</div>
+        <div class="cmp-line">Part number <b>-12- -</b></div>
+        <div class="cmp-line">Torque <b>.58..N-m,</b></div>
+      </div>
+    </div>
+    <div class="caption" id="problem-cap"></div>
+  </section>
+
+  <!-- S3: the web app -->
+  <section id="s-scan" class="scene">
+    <div class="browser">
+      <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url">app.optic.dev/scan</div></div>
+      <div class="app">
+        <div class="appbar">
+          <img src="logo.svg" class="appbar-logo" alt=""><span class="appbar-name">Optic</span>
+          <span class="appbar-tag">Trust the Source</span>
+          <span class="appbar-right">workspace: niwc-demo · key ••••7f3a</span>
+        </div>
+        <div class="stages" id="stages">
+          <div class="stage" data-i="0"><span class="n">1</span>Upload</div>
+          <div class="stage" data-i="1"><span class="n">2</span>Rasterise</div>
+          <div class="stage" data-i="2"><span class="n">3</span>OCR ×2</div>
+          <div class="stage" data-i="3"><span class="n">4</span>Features</div>
+          <div class="stage" data-i="4"><span class="n">5</span>Score</div>
+        </div>
+        <div class="work">
+          <div class="preview" id="preview">
+            <div class="dropzone" id="dropzone">
+              <div class="dz-icon">⬇</div>
+              <div>Drop a PDF or image to scan</div>
+              <div class="dz-file" id="dz-file">maintenance_order_0417.pdf · 1 page · 212 KB</div>
+            </div>
+            <div class="page" id="page"><img id="page-img" src="assets/fade.png" alt=""><div id="overlay"></div></div>
+          </div>
+          <div class="side"><div id="side-empty">Results appear here once the scan finishes</div>
+            <div class="verdict" id="verdict">
+              <div class="v-label">Verdict</div>
+              <div class="v-main"><span class="v-badge" id="v-badge">REVIEW</span><span class="v-score" id="v-score">0.00</span></div>
+              <div class="v-bar"><div class="v-bar-fill" id="v-bar-fill"></div></div>
+              <ul class="reasons" id="reasons">
+                <li>2 of 5 key fields unreadable in box</li>
+                <li>Readers disagree on 1 table row</li>
+                <li>Local contrast drop detected (row 4)</li>
+                <li>Mean confidence 89 · min 13</li>
+              </ul>
+            </div>
+            <div class="fields" id="fields">
+              <div class="f-h"><span>Field</span><span>Person sees</span><span>Machine read</span><span></span></div>
+              <div id="field-rows"></div>
+            </div>
+          </div>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: integrations -->
+  <section id="s-int" class="scene">
+    <div class="int-title">Fits where documents already flow</div>
+    <div class="int-grid">
+      <div class="int-card" id="int-s3">
+        <div class="int-h"><span class="int-ic s3">S3</span>Bucket trigger</div>
+        <div class="term" id="term-s3"></div>
+      </div>
+      <div class="int-card" id="int-sdk">
+        <div class="int-h"><span class="int-ic py">py</span>Python SDK</div>
+        <pre class="code" id="code-sdk"><span class="k">from</span> optic <span class="k">import</span> Gate
+
+gate = Gate(api_key=<span class="s">"opt_live_…"</span>)
+<span class="k">for</span> doc <span class="k">in</span> loader.load():
+    r = gate.scan(doc.path)
+    <span class="k">if</span> r.verdict == <span class="s">"pass"</span>:
+        index.add(doc)
+    <span class="k">else</span>:
+        review_queue.put(doc, r.reasons)</pre>
+      </div>
+      <div class="int-card" id="int-ext">
+        <div class="int-h"><span class="int-ic ext">⌥</span>Browser extension</div>
+        <div class="chat">
+          <div class="chat-msg">Summarise the attached maintenance order.</div>
+          <div class="chat-attach">📎 maintenance_order_0417.pdf</div>
+          <div class="ext-pop" id="ext-pop">
+            <img src="logo.svg" alt=""><div><div class="ext-t">Optic checked this upload</div>
+            <div class="ext-s" id="ext-s">Verdict: <b>REVIEW</b> · 2 fields unreadable by machine</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: architecture -->
+  <section id="s-arch" class="scene">
+    <div class="int-title">How it is built</div>
+    <svg id="arch" viewBox="0 0 1920 760" width="1920" height="760"></svg>
+  </section>
+
+  <div id="bottom-cap"></div>
+  <div id="progress"><div id="progress-fill"></div></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -242,3 +242,14 @@ a manifest beside it with the boxes as they are on that page, which is what the 
 crops. `make demo` = generate, two-level sweep, report: a few minutes.
 *Why.* The sponsor's deliverable is a results table a stranger can read; generating it from the
 same rows the sweep wrote means the numbers in the prose are the numbers in the data.
+
+## D-22 (2026-11-10): a concept trailer for the proposed product, kept apart from the harness
+
+The next phase (detector model, API, AWS deployment, SDK, browser extension) was storyboarded
+as a 90 s narrated mock-up in `concept/` before any of it is built. Rules: the trailer shows real
+harness output wherever the harness can produce it (the faded page, word confidences, the two
+unreadable fields all come from `targeted_illumination` L3 on `page_0000`), and everything it
+cannot yet produce (risk score, second reader, cloud logs) is labelled illustrative in the README.
+It lives outside `src/` and `demo/` so the harness stays the thing that is tested and the mock-up
+stays the thing that is promised. Voice is macOS `say` so the whole video regenerates from one
+`make concept-video` with no accounts or paid services.

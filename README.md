@@ -145,6 +145,21 @@ Rendering needs two one-time installs: `.venv/bin/pip install playwright && .ven
 install chromium`, and ffmpeg (`brew install ffmpeg`). The page is driven by a single time
 variable, so the recorder steps it frame by frame and the MP4 is identical on every run.
 
+## Concept trailer: what the product would look like
+
+`concept/` is a 90-second narrated trailer of the *proposed* product (web app, S3 bucket trigger,
+Python SDK, browser extension, AWS architecture). It is a mock-up, not running software: the
+screens are HTML driven by a single time variable, the voice is macOS text-to-speech, and the
+logo is `concept/logo.svg`. What is real inside it: the page, every word box and confidence, and
+the two unreadable fields come from running the harness on `data/attacked/targeted_illumination/i3`
+(`concept/build_assets.py`). The risk score, the second reader and the cloud log lines are
+illustrative. `concept/SCRIPT.md` has the narration with timings.
+
+```
+make concept-video   # assets -> narration (say + ffmpeg) -> concept/out/optic_concept_trailer.mp4
+make concept-open    # play it in the browser (audio plays if the narration was built)
+```
+
 ## Two OCR concepts you need
 
 *Page segmentation* is Tesseract's first step: it decides where the text blocks, lines
@@ -175,6 +190,7 @@ tests/             pytest; OCR tests skip when tesseract is absent
 assets/fonts/      vendored DejaVu fonts (see LICENSE there)
 configs/           sweep.toml (demo, 1 seed), sweep_full.toml (3 seeds)
 data/              generated pages and results (gitignored); data/samples is committed
+demo/              3D walkthrough of the harness; concept/ narrated mock-up of the proposed product
 DECISIONS.md       every design decision, dated, with the reason
 ```
 

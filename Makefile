@@ -5,7 +5,7 @@ BIN := $(VENV)/bin
 SEED ?= 0
 N ?= 20
 
-.PHONY: setup check-tesseract test generate baseline sweep sweep-demo report report-demo demo demo-assets demo-video demo-open clean
+.PHONY: setup check-tesseract test generate baseline sweep sweep-demo report report-demo demo demo-assets demo-video demo-open concept-assets concept-voice concept-video concept-open clean
 
 setup: $(VENV)/.installed check-tesseract
 
@@ -49,6 +49,19 @@ demo-assets: setup
 
 demo-video: demo-assets
 	$(BIN)/python demo/record.py
+
+concept-assets: setup
+	$(BIN)/python concept/build_assets.py
+
+concept-voice:
+	$(BIN)/python concept/voice.py
+
+concept-video: concept-assets concept-voice
+	$(BIN)/python concept/record.py
+
+concept-open: concept-assets
+	@echo "serving concept trailer at http://127.0.0.1:8766/index.html (ctrl-c to stop)"
+	@(sleep 1; open http://127.0.0.1:8766/index.html) & $(BIN)/python -m http.server 8766 --directory concept
 
 demo-open: demo-assets
 	@echo "serving demo at http://127.0.0.1:8765/index.html (ctrl-c to stop)"
