@@ -5,7 +5,7 @@ BIN := $(VENV)/bin
 SEED ?= 0
 N ?= 20
 
-.PHONY: setup check-tesseract test generate baseline sweep sweep-demo report report-demo demo demo-assets demo-video demo-open concept-assets concept-voice concept-video concept-open clean
+.PHONY: compare-all docling-setup baseline-docling sweep-docling compare-docling setup check-tesseract test generate baseline sweep sweep-demo report report-demo demo demo-assets demo-video demo-open clean
 
 setup: $(VENV)/.installed check-tesseract
 
@@ -50,22 +50,31 @@ demo-assets: setup
 demo-video: demo-assets
 	$(BIN)/python demo/record.py
 
-concept-assets: setup
-	$(BIN)/python concept/build_assets.py
-
-concept-voice:
-	$(BIN)/python concept/voice.py
-
-concept-video: concept-assets concept-voice
-	$(BIN)/python concept/record.py
-
-concept-open: concept-assets
-	@echo "serving concept trailer at http://127.0.0.1:8766/index.html (ctrl-c to stop)"
-	@(sleep 1; open http://127.0.0.1:8766/index.html) & $(BIN)/python -m http.server 8766 --directory concept
-
 demo-open: demo-assets
 	@echo "serving demo at http://127.0.0.1:8765/index.html (ctrl-c to stop)"
 	@(sleep 1; open http://127.0.0.1:8765/index.html) & $(BIN)/python -m http.server 8765 --directory demo
+
+# ---- Docling backend (see docs/docling.md). ENGINE: docling-tesseract | docling-easyocr | docling-rapidocr
+ENGINE ?= docling-tesseract
+DOCLING_WORKERS ?= 2          # each worker loads Docling's layout model; keep this low
+
+docling-setup: setup
+	$(BIN)/pip install -q -e ".[docling]"
+	$(BIN)/docling-tools models download layout tableformer   # only what docling-tesseract needs, from Hugging Face, one-time
+
+baseline-docling: generate
+	$(BIN)/optic baseline --engine $(ENGINE) --workers $(DOCLING_WORKERS) --pages data/clean --out data/results/baseline_$(ENGINE).csv
+
+sweep-docling: generate
+	$(BIN)/optic sweep --engine $(ENGINE) --workers $(DOCLING_WORKERS) --config configs/sweep_demo.toml --pages data/clean --out data/results/sweep_demo_$(ENGINE).csv --attacked data/attacked_$(ENGINE)
+
+# native Tesseract (make sweep-demo) vs Docling on the same pages and attacks
+compare-docling: setup
+	$(BIN)/optic compare data/results/sweep_demo.csv data/results/sweep_demo_$(ENGINE).csv
+
+# every engine you have run, side by side (add more CSVs as you create them)
+compare-all: setup
+	$(BIN)/optic compare-all data/results/sweep_demo.csv $(wildcard data/results/sweep_demo_docling-*.csv)
 
 clean:
 	rm -rf data/clean/* data/attacked/* data/results/*

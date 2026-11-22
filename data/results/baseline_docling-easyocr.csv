@@ -1,0 +1,101 @@
+run_id,page_id,template,perturbation,family,intensity,seed,target_id,target_kind,target_text,found_strict,found_lenient,page_pass_strict,page_pass_lenient,conf_mean,conf_min,words_in_box,ocr_in_box,elapsed_ms,tesseract_version,package_version,engine
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-7777,True,True,False,False,,,0,,25980,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t1,date,2025-02-15,True,True,False,False,,,0,,25980,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t2,part_number,5913-12-290-6263,False,False,False,False,,,0,,25980,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t3,quantity,58 N-m,True,True,False,False,,,0,,25980,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0000__none__i0__s0,page_0000,maintenance_table,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,False,False,,,0,,25980,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t0,date,2025-04-26,True,True,True,True,,,0,,19082,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t1,code,WO-2024-9423,True,True,True,True,,,0,,19082,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t2,part_number,4184-99-668-1775,True,True,True,True,,,0,,19082,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t3,quantity,78.4 kg,True,True,True,True,,,0,,19082,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0001__none__i0__s0,page_0001,memo,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,,,0,,19082,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t0,code,DR-2025-5183,True,True,False,False,,,0,,19872,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t1,date,2025-11-01,True,True,False,False,,,0,,19872,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t2,part_number,9188-00-611-7529,True,True,False,False,,,0,,19872,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t3,quantity,13.8 mm,False,False,False,False,,,0,,19872,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0002__none__i0__s0,page_0002,parts_list,none,baseline,0,0,t4,phrase,coolant level below minimum,True,True,False,False,,,0,,19872,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-1717,True,True,True,True,,,0,,19366,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t1,date,7 Jul 2024,True,True,True,True,,,0,,19366,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t2,part_number,3017-99-883-0454,True,True,True,True,,,0,,19366,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t3,quantity,49 N-m,True,True,True,True,,,0,,19366,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0003__none__i0__s0,page_0003,maintenance_table,none,baseline,0,0,t4,phrase,secure loose wiring harness,True,True,True,True,,,0,,19366,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t0,date,1 Dec 2025,True,True,True,True,,,0,,18110,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t1,code,WO-2026-8940,True,True,True,True,,,0,,18110,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t2,part_number,8138-00-305-2836,True,True,True,True,,,0,,18110,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t3,quantity,66.3 bar,True,True,True,True,,,0,,18110,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0004__none__i0__s0,page_0004,memo,none,baseline,0,0,t4,phrase,coolant level below minimum,True,True,True,True,,,0,,18110,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t0,code,DR-2026-6339,True,True,False,False,,,0,,19333,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t1,date,11 Aug 2025,False,False,False,False,,,0,,19333,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t2,part_number,8682-99-819-1933,True,True,False,False,,,0,,19333,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t3,quantity,99.2 mm,True,True,False,False,,,0,,19333,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0005__none__i0__s0,page_0005,parts_list,none,baseline,0,0,t4,phrase,tag out until parts arrive,False,False,False,False,,,0,,19333,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t0,code,RQ-2024-8051,True,True,True,True,,,0,,19234,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t1,date,2026-04-22,True,True,True,True,,,0,,19234,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t2,quantity,13 N-m,True,True,True,True,,,0,,19234,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t3,part_number,1380-99-455-3028,True,True,True,True,,,0,,19234,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0006__none__i0__s0,page_0006,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,,,0,,19234,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t0,date,3 Oct 2025,True,True,True,True,,,0,,17885,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t1,code,DR-2026-5728,True,True,True,True,,,0,,17885,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t2,part_number,3653-01-836-3981,True,True,True,True,,,0,,17885,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t3,quantity,377 mm,True,True,True,True,,,0,,17885,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0007__none__i0__s0,page_0007,memo,none,baseline,0,0,t4,phrase,tag out until parts arrive,True,True,True,True,,,0,,17885,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t0,code,RQ-2026-8345,True,True,False,False,,,0,,20851,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t1,date,2025-05-24,True,True,False,False,,,0,,20851,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t2,quantity,73 Hz,True,True,False,False,,,0,,20851,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t3,part_number,5760-99-753-1641,True,True,False,False,,,0,,20851,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0008__none__i0__s0,page_0008,parts_list,none,baseline,0,0,t4,phrase,verify alignment before road test,False,False,False,False,,,0,,20851,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t0,code,WO-2024-8889,True,True,False,False,,,0,,18707,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t1,date,2026-08-17,True,True,False,False,,,0,,18707,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t2,quantity,78 N-m,True,True,False,False,,,0,,18707,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t3,part_number,6314-14-969-8339,True,True,False,False,,,0,,18707,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0009__none__i0__s0,page_0009,maintenance_table,none,baseline,0,0,t4,phrase,tag out until parts arrive,False,False,False,False,,,0,,18707,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t0,date,2024-01-26,True,True,True,True,,,0,,18283,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t1,code,RQ-2024-9307,True,True,True,True,,,0,,18283,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t2,part_number,5647-12-129-3919,True,True,True,True,,,0,,18283,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t3,quantity,60.6 L,True,True,True,True,,,0,,18283,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0010__none__i0__s0,page_0010,memo,none,baseline,0,0,t4,phrase,replace hydraulic seal kit,True,True,True,True,,,0,,18283,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t0,code,RQ-2024-4723,True,True,False,False,,,0,,18355,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t1,date,26 Apr 2025,False,False,False,False,,,0,,18355,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t2,quantity,429 psi,True,True,False,False,,,0,,18355,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t3,part_number,1950-99-742-6676,True,True,False,False,,,0,,18355,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0011__none__i0__s0,page_0011,parts_list,none,baseline,0,0,t4,phrase,recheck battery voltage daily,True,True,False,False,,,0,,18355,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t0,code,TN-2026-1754,True,True,True,True,,,0,,18456,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t1,date,23 May 2024,True,True,True,True,,,0,,18456,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t2,part_number,8165-01-301-4317,True,True,True,True,,,0,,18456,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t3,quantity,95 N-m,True,True,True,True,,,0,,18456,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0012__none__i0__s0,page_0012,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,,,0,,18456,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t0,date,2 Apr 2025,True,True,True,True,,,0,,18042,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t1,code,DR-2025-8369,True,True,True,True,,,0,,18042,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t2,part_number,6049-12-623-2361,True,True,True,True,,,0,,18042,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t3,quantity,87.6 kg,True,True,True,True,,,0,,18042,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0013__none__i0__s0,page_0013,memo,none,baseline,0,0,t4,phrase,verify alignment before road test,True,True,True,True,,,0,,18042,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t0,code,TN-2025-5357,True,True,True,True,,,0,,18712,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t1,date,25 Jul 2026,True,True,True,True,,,0,,18712,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t2,part_number,3792-14-029-9245,True,True,True,True,,,0,,18712,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t3,quantity,35.0 bar,True,True,True,True,,,0,,18712,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0014__none__i0__s0,page_0014,parts_list,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,,,0,,18712,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t0,code,RQ-2025-2970,True,True,True,True,,,0,,19257,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t1,date,2026-01-10,True,True,True,True,,,0,,19257,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t2,quantity,78 N-m,True,True,True,True,,,0,,19257,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t3,part_number,1736-12-747-3596,True,True,True,True,,,0,,19257,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0015__none__i0__s0,page_0015,maintenance_table,none,baseline,0,0,t4,phrase,secure loose wiring harness,True,True,True,True,,,0,,19257,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t0,date,2026-04-07,True,True,False,False,,,0,,17919,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t1,code,TN-2024-3434,True,True,False,False,,,0,,17919,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t2,part_number,4239-12-608-3061,True,True,False,False,,,0,,17919,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t3,quantity,75.4 kg,True,True,False,False,,,0,,17919,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0016__none__i0__s0,page_0016,memo,none,baseline,0,0,t4,phrase,secure loose wiring harness,False,False,False,False,,,0,,17919,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t0,code,RQ-2025-2319,True,True,False,False,,,0,,18408,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t1,date,2026-04-02,True,True,False,False,,,0,,18408,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t2,part_number,2960-99-792-8890,True,True,False,False,,,0,,18408,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t3,quantity,61.7 mm,False,False,False,False,,,0,,18408,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0017__none__i0__s0,page_0017,parts_list,none,baseline,0,0,t4,phrase,verify alignment before road test,True,True,False,False,,,0,,18408,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t0,code,DR-2026-9216,True,True,True,True,,,0,,18486,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t1,date,8 Nov 2024,True,True,True,True,,,0,,18486,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t2,quantity,108 N-m,True,True,True,True,,,0,,18486,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t3,part_number,4338-12-213-7368,True,True,True,True,,,0,,18486,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0018__none__i0__s0,page_0018,maintenance_table,none,baseline,0,0,t4,phrase,inspect torque witness marks,True,True,True,True,,,0,,18486,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t0,date,2025-06-08,True,True,True,True,,,0,,18175,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t1,code,DR-2024-3682,True,True,True,True,,,0,,18175,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t2,part_number,8471-12-174-8127,True,True,True,True,,,0,,18175,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t3,quantity,398 A,True,True,True,True,,,0,,18175,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
+page_0019__none__i0__s0,page_0019,memo,none,baseline,0,0,t4,phrase,retest after thermal soak,True,True,True,True,,,0,,18175,docling 2.149.0 / easyocr,0.1.0,docling-easyocr
