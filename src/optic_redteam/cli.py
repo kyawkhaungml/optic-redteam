@@ -92,6 +92,7 @@ def baseline(
     out: Path = typer.Option(Path("data/results/baseline.csv")),
     workers: int = typer.Option(0, help="Process count; 0 = cpu_count-1."),
     gate: float = typer.Option(0.98, help="Minimum strict page pass rate to accept."),
+    engine: str = typer.Option("tesseract", help="OCR backend: tesseract | docling-tesseract | docling-easyocr | docling-rapidocr."),
 ) -> None:
     """OCR every clean page and check that all targets are recovered. This is the gate
     that must pass before any attack number means anything."""
@@ -101,7 +102,7 @@ def baseline(
     if not ids:
         typer.echo(f"no pages in {pages}; run `optic generate` first", err=True)
         raise typer.Exit(2)
-    jobs = [Job(page_id=i) for i in ids]
+    jobs = [Job(page_id=i, engine=engine) for i in ids]
     rows = []
     for i, r in enumerate(run_jobs(jobs, pages, workers=workers or None), 1):
         rows.extend(r)
@@ -109,7 +110,7 @@ def baseline(
     write_csv(rows, out)
     s = summarize(rows)
     typer.echo("")
-    typer.echo(f"pages: {s.pages}   tesseract {rows[0].tesseract_version}")
+    typer.echo(f"pages: {s.pages}   {engine}: {rows[0].tesseract_version}")
     typer.echo(f"page pass   strict {s.page_pass_strict:6.1%}   lenient {s.page_pass_lenient:6.1%}")
     typer.echo(f"target pass strict {s.target_pass_strict:6.1%}   lenient {s.target_pass_lenient:6.1%}")
     if s.failed_strict:
@@ -133,6 +134,7 @@ def sweep(
     perturbation: list[str] = typer.Option(None, "--perturbation", "-p", help="Restrict to these (repeatable)."),
     intensity: list[int] = typer.Option(None, "--intensity", "-i", help="Restrict to these levels (repeatable)."),
     include_baseline: bool = typer.Option(True, help="Also OCR the clean pages as the baseline row."),
+    engine: str = typer.Option("tesseract", help="OCR backend: tesseract | docling-tesseract | docling-easyocr | docling-rapidocr."),
 ) -> None:
     """Run every page through every (perturbation, level, seed) in the config; write the
     long-format CSV and the attacked PNGs; print the attack-success table."""
@@ -146,12 +148,12 @@ def sweep(
         typer.echo(f"no pages in {pages}; run `optic generate` first", err=True)
         raise typer.Exit(2)
     cfg = load_sweep_config(config)
-    jobs = plan_jobs(ids, cfg, only_perturbations=perturbation or None, only_intensities=intensity or None)
+    jobs = plan_jobs(ids, cfg, only_perturbations=perturbation or None, only_intensities=intensity or None, engine=engine)
     jobs, skipped = filter_render_jobs(jobs, pages)
     if skipped:
         typer.echo(f"skipped {skipped} render-time jobs on imported pages (only synthetic pages can be re-rendered)")
     if include_baseline:
-        jobs = [Job(page_id=i) for i in ids] + jobs
+        jobs = [Job(page_id=i, engine=engine) for i in ids] + jobs
     typer.echo(f"{len(jobs)} jobs over {len(ids)} pages; attacked PNGs -> {attacked}")
     t0 = _time.perf_counter()
     rows = []
@@ -167,7 +169,7 @@ def sweep(
             typer.echo(f"  {e}", err=True)
     typer.echo("")
     typer.echo(render_text_table(attack_success_table(rows)))
-    typer.echo(f"\nwrote {n} rows to {out}  ({_time.perf_counter() - t0:.0f}s, tesseract {rows[0].tesseract_version})")
+    typer.echo(f"\nwrote {n} rows to {out}  ({_time.perf_counter() - t0:.0f}s, {engine}: {rows[0].tesseract_version})")
 
 
 @app.command()
@@ -205,12 +207,43 @@ def report(
 
 
 @app.command()
-def ocr(image: Path, words: bool = typer.Option(False, help="Print word boxes and confidences.")) -> None:
-    """Run Tesseract on one image and print what it read."""
-    from .generate.render import load_png
-    from .ocr import run_tesseract
+def compare(
+    a: Path = typer.Argument(..., help="Sweep CSV from the reference engine (e.g. native Tesseract)."),
+    b: Path = typer.Argument(..., help="Sweep CSV from the engine to compare (e.g. docling-tesseract)."),
+    min_gap: float = typer.Option(0.15, help="Flag cells whose strict attack success differs by at least this much."),
+) -> None:
+    """Side-by-side strict attack success per (perturbation, level) for two engines."""
+    from .report import attack_success_table, render_compare, rows_from_csv
 
-    res = run_tesseract(load_png(image))
+    ra, rb = rows_from_csv(a), rows_from_csv(b)
+    typer.echo(render_compare(attack_success_table(ra), attack_success_table(rb),
+                              ra[0].engine, rb[0].engine, min_gap))
+
+
+@app.command("compare-all")
+def compare_all(
+    csvs: list[Path] = typer.Argument(..., help="Two or more sweep CSVs, one per engine (first = reference)."),
+    metric: str = typer.Option("loss", help="loss = share of targets lost; strict = share of pages failing."),
+    adjust: bool = typer.Option(True, help="Subtract each engine's own clean-page value."),
+) -> None:
+    """All engines side by side with lowest / highest / spread columns."""
+    from .report import attack_success_table, render_compare_all, rows_from_csv
+
+    if len(csvs) < 2:
+        raise typer.BadParameter("give at least two CSVs")
+    rows = [rows_from_csv(c) for c in csvs]
+    names = [r[0].engine for r in rows]
+    typer.echo(render_compare_all([attack_success_table(r) for r in rows], names, metric=metric, adjust=adjust))
+
+
+@app.command()
+def ocr(image: Path, words: bool = typer.Option(False, help="Print word boxes and confidences."),
+        engine: str = typer.Option("tesseract", help="OCR backend: tesseract | docling-tesseract | docling-easyocr | docling-rapidocr.")) -> None:
+    """Run one OCR backend on one image and print what it read."""
+    from .generate.render import load_png
+    from .ocr import run_ocr
+
+    res = run_ocr(load_png(image), engine)
     typer.echo(res.text)
     if words:
         for w in res.words:

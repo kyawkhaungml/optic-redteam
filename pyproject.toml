@@ -20,6 +20,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+docling = ["docling>=2.50"]
+easyocr = ["docling>=2.50", "easyocr"]
 
 [project.scripts]
 optic = "optic_redteam.cli:app"

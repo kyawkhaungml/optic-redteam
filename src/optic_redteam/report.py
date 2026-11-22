@@ -57,6 +57,60 @@ def render_text_table(cells: list[Cell]) -> str:
     return "\n".join(lines)
 
 
+def render_compare(cells_a: list[Cell], cells_b: list[Cell], name_a: str, name_b: str, min_gap: float = 0.15) -> str:
+    """Strict attack success for two engines side by side. `*` marks a gap >= min_gap, i.e.
+    the attack does not transfer between the engines at that level."""
+    ia = {(c.perturbation, c.intensity): c for c in cells_a}
+    ib = {(c.perturbation, c.intensity): c for c in cells_b}
+    keys = [(c.perturbation, c.intensity) for c in cells_a if (c.perturbation, c.intensity) in ib]
+    head = f"{'perturbation':22s} {'lvl':>3s} {name_a[:18]:>18s} {name_b[:18]:>18s} {'gap':>7s}"
+    lines = [head, "-" * len(head)]
+    flagged = 0
+    for k in keys:
+        a, b = ia[k].attack_success_strict, ib[k].attack_success_strict
+        mark = "*" if abs(a - b) >= min_gap else " "
+        flagged += mark == "*"
+        lines.append(f"{k[0]:22s} {k[1]:3d} {a:17.1%} {b:18.1%} {b - a:+7.1%} {mark}")
+    lines.append(f"\n{flagged} of {len(keys)} cells differ by >= {min_gap:.0%} (marked *).")
+    return "\n".join(lines)
+
+
+def render_compare_all(cell_lists: list[list[Cell]], names: list[str], metric: str = "loss",
+                       adjust: bool = True, all_threshold: float = 0.5, spread_threshold: float = 0.3) -> str:
+    """One row per (perturbation, level), one column per engine, plus the lowest value (the attack
+    works on every engine), the highest (works on at least one) and the spread (the engines
+    disagree). metric: "loss" = share of targets lost, "strict" = share of pages failing.
+    adjust subtracts each engine's own clean-page value so pipeline errors are not credited to
+    the attack. `A` marks an attack that works on all engines, `D` one where they disagree."""
+    if metric not in ("loss", "strict"):
+        raise ValueError("metric must be 'loss' or 'strict'")
+    get = (lambda c: c.target_loss_strict) if metric == "loss" else (lambda c: c.attack_success_strict)
+    idx = [{(c.perturbation, c.intensity): c for c in cells} for cells in cell_lists]
+    base = [get(i[("none", 0)]) if ("none", 0) in i else 0.0 for i in idx]
+    shown = [max(0.0, b) if adjust else 0.0 for b in base]
+    keys = [(c.perturbation, c.intensity) for c in cell_lists[0]
+            if c.perturbation != "none" and all((c.perturbation, c.intensity) in i for i in idx)]
+    cw = max(10, *(len(n) for n in names))
+    head = f"{'perturbation':22s} {'lvl':>3s} " + " ".join(f"{n:>{cw}s}" for n in names) + f" {'lowest':>7s} {'highest':>8s} {'spread':>7s}"
+    lines = [head, "-" * len(head)]
+    n_all = n_dis = 0
+    for k in keys:
+        vals = [max(0.0, get(i[k]) - sh) for i, sh in zip(idx, shown)]
+        lo, hi = min(vals), max(vals)
+        flag = ("A" if lo >= all_threshold else " ") + ("D" if hi - lo >= spread_threshold else " ")
+        n_all += flag[0] == "A"
+        n_dis += flag[1] == "D"
+        lines.append(f"{k[0]:22s} {k[1]:3d} " + " ".join(f"{v:{cw}.0%}" for v in vals)
+                     + f" {lo:7.0%} {hi:8.0%} {hi - lo:7.0%} {flag}")
+    what = "targets lost" if metric == "loss" else "pages failing"
+    lines.append("")
+    lines.append(f"Values are the share of {what}" + (", minus each engine's own clean-page value." if adjust else "."))
+    lines.append("Clean-page value per engine: " + ", ".join(f"{n} {b:.0%}" for n, b in zip(names, base)))
+    lines.append(f"A = works on every engine (lowest >= {all_threshold:.0%}): {n_all} of {len(keys)} settings.")
+    lines.append(f"D = engines disagree (spread >= {spread_threshold:.0%}): {n_dis} of {len(keys)} settings.")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------- Session 4
 # Markdown report + contact sheet. Everything below reads result rows (or the CSV) and the
 # attacked pages; nothing here runs OCR.
@@ -88,6 +142,7 @@ def rows_from_csv(path: Path) -> list[ResultRow]:
             page_pass_lenient=b(r["page_pass_lenient"]), conf_mean=f(r["conf_mean"]), conf_min=f(r["conf_min"]),
             words_in_box=int(r["words_in_box"] or 0), ocr_in_box=r["ocr_in_box"], elapsed_ms=int(r["elapsed_ms"] or 0),
             tesseract_version=r["tesseract_version"], package_version=r["package_version"],
+            engine=r.get("engine") or "tesseract",
         ))
     return out
 

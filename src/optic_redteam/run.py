@@ -18,7 +18,7 @@ from typing import Iterable, Iterator
 from . import __version__, perturb
 from .generate.render import load_png
 from .manifest import Manifest, Target
-from .ocr import run_tesseract, tesseract_version
+from .ocr import run_ocr
 from .score import score_page
 
 CSV_FIELDS = [
@@ -26,7 +26,7 @@ CSV_FIELDS = [
     "target_id", "target_kind", "target_text",
     "found_strict", "found_lenient", "page_pass_strict", "page_pass_lenient",
     "conf_mean", "conf_min", "words_in_box", "ocr_in_box",
-    "elapsed_ms", "tesseract_version", "package_version",
+    "elapsed_ms", "tesseract_version", "package_version", "engine",
 ]
 
 
@@ -36,6 +36,7 @@ class Job:
     perturbation: str = "none"
     intensity: int = 0
     seed: int = 0
+    engine: str = "tesseract"
 
     @property
     def run_id(self) -> str:
@@ -63,8 +64,9 @@ class ResultRow:
     words_in_box: int
     ocr_in_box: str
     elapsed_ms: int
-    tesseract_version: str
+    tesseract_version: str     # version string of the OCR stack (engine-specific)
     package_version: str
+    engine: str = "tesseract"
 
 
 def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list[ResultRow]:
@@ -104,7 +106,7 @@ def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list
         )
         attacked_manifest.save(out / f"{stem}.json")
 
-    ocr = run_tesseract(attacked)
+    ocr = run_ocr(attacked, job.engine)
     score = score_page(ocr, manifest, boxes)
     elapsed = int((time.perf_counter() - t0) * 1000)
 
@@ -119,7 +121,7 @@ def run_job(job: Job, pages_dir: Path, attacked_dir: Path | None = None) -> list
             conf_mean=None if ts.conf_mean is None else round(ts.conf_mean, 2),
             conf_min=None if ts.conf_min is None else round(ts.conf_min, 2),
             words_in_box=ts.words_in_box, ocr_in_box=ts.ocr_in_box,
-            elapsed_ms=elapsed, tesseract_version=tesseract_version(), package_version=__version__,
+            elapsed_ms=elapsed, tesseract_version=ocr.version, package_version=__version__, engine=job.engine,
         ))
     return rows
 
@@ -176,7 +178,8 @@ def load_sweep_config(path: Path) -> SweepConfig:
 
 def plan_jobs(page_ids: Iterable[str], config: SweepConfig, *,
               only_perturbations: Iterable[str] | None = None,
-              only_intensities: Iterable[int] | None = None) -> list[Job]:
+              only_intensities: Iterable[int] | None = None,
+              engine: str = "tesseract") -> list[Job]:
     """Cartesian product page x perturbation x level x seed, in a stable order."""
     keep_p = set(only_perturbations) if only_perturbations else None
     keep_i = set(only_intensities) if only_intensities else None
@@ -191,7 +194,7 @@ def plan_jobs(page_ids: Iterable[str], config: SweepConfig, *,
                 continue
             for seed in config.seeds:
                 for pid in page_ids:
-                    jobs.append(Job(page_id=pid, perturbation=name, intensity=lvl, seed=seed))
+                    jobs.append(Job(page_id=pid, perturbation=name, intensity=lvl, seed=seed, engine=engine))
     return jobs
 
 

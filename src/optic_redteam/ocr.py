@@ -129,3 +129,16 @@ _FF = re.compile(r"\f")
 
 def strip_formfeeds(text: str) -> str:
     return _FF.sub("\n", text)
+
+
+ENGINES = ("tesseract", "docling-tesseract", "docling-easyocr", "docling-rapidocr")
+
+
+def run_ocr(image: np.ndarray, engine: str = "tesseract") -> OcrResult:
+    """Dispatch to an OCR backend. The default keeps every existing caller unchanged."""
+    if engine == "tesseract":
+        return run_tesseract(image)
+    if engine.startswith("docling-"):
+        from .ocr_docling import run_docling
+        return run_docling(image, engine=engine)
+    raise ValueError(f"unknown engine {engine!r}; choose from {ENGINES}")
