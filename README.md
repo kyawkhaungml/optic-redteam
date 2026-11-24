@@ -65,7 +65,9 @@ own threading disabled, so the same page always gives the same text.
    apply to generated pages only). Overlay: background pattern, scanner streaks,
    bleed-through, watermark. Character-level: diacritics, punctuation variants, broken
    strokes. Targeted: blur, noise, specks, fade or shading applied only inside the target
-   boxes. 28 perturbations, 119 (perturbation, level) cells.
+   boxes. Color and camera (added after the sponsor-user interview): tint, color depth,
+   under-exposure (`perturb/color.py`, DECISIONS D-23, results in `docs/color_attacks.md`).
+   31 perturbations, 134 (perturbation, level) cells.
    `optic list-perturbations` shows what is registered;
    `docs/readability_strip_session2.png` shows one target at every level.
 3. **OCR** (`ocr.py`): one Tesseract call per page, `--oem 1 --psm 3`, returning the page
@@ -180,7 +182,8 @@ src/optic_redteam/
   manifest.py      page manifest schema (targets + boxes); shared with the blue team
   generate/        spec.py (content model), templates.py (seeded documents),
                    render.py (Pillow renderer), pdf_import.py (our own PDFs via PyMuPDF)
-  perturb/         base.py (interface + registry), geometric.py, degrade.py, lighting.py
+  perturb/         base.py (interface + registry), geometric.py, degrade.py, lighting.py,
+                   typographic.py, overlay.py, glyph.py, targeted.py, color.py
   report.py        attack-success table, Markdown report, contact sheet
   ocr.py           Tesseract wrapper
   score.py         pass/fail definition, pure
@@ -188,7 +191,8 @@ src/optic_redteam/
   cli.py           `optic` entrypoint
 tests/             pytest; OCR tests skip when tesseract is absent
 assets/fonts/      vendored DejaVu fonts (see LICENSE there)
-configs/           sweep.toml (demo, 1 seed), sweep_full.toml (3 seeds)
+configs/           sweep.toml (demo, 1 seed), sweep_full.toml (3 seeds),
+                   sweep_color.toml (the three color and camera attacks)
 data/              generated pages and results (gitignored); data/samples is committed
 demo/              3D walkthrough of the harness; concept/ narrated mock-up of the proposed product
 DECISIONS.md       every design decision, dated, with the reason
@@ -204,3 +208,5 @@ Session 3 done: typographic, overlay, character-level and targeted families, 28
 perturbations in all, `optic import-image`.
 Session 4 done: `optic report` (Markdown + contact sheet), `make demo`. The red-team
 harness is feature-complete for the sponsor's definition of success.
+Sponsor-user follow-up: color and camera attacks (tint, color depth, under-exposure) from the
+interview's list, with their own sweep (`make sweep-color`) so earlier results are unchanged.
