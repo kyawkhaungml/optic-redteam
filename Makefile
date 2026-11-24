@@ -5,7 +5,7 @@ BIN := $(VENV)/bin
 SEED ?= 0
 N ?= 20
 
-.PHONY: setup check-tesseract test generate baseline sweep sweep-demo report report-demo demo demo-assets demo-video demo-open concept-assets concept-voice concept-video concept-open clean
+.PHONY: setup check-tesseract test generate baseline sweep sweep-demo sweep-color report report-demo demo demo-assets demo-video demo-open concept-assets concept-voice concept-video concept-open clean
 
 setup: $(VENV)/.installed check-tesseract
 
@@ -31,6 +31,9 @@ baseline: generate
 
 sweep: generate
 	$(BIN)/optic sweep --config configs/sweep.toml --pages data/clean --out data/results/sweep.csv --attacked data/attacked
+
+sweep-color: generate
+	$(BIN)/optic sweep --config configs/sweep_color.toml --pages data/clean --out data/results/sweep_color.csv --attacked data/attacked
 
 sweep-demo: generate
 	$(BIN)/optic sweep --config configs/sweep_demo.toml --pages data/clean --out data/results/sweep_demo.csv --attacked data/attacked

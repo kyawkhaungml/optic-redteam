@@ -1,0 +1,7 @@
+# Color and camera attacks added after the sponsor-user interview (tint, color_depth,
+# underexposure): every level, one seed. 20 pages x 15 cells = 300 OCR jobs, about a minute.
+# Kept in its own file so the original sweeps and their reports are unchanged.
+[sweep]
+perturbations = ["tint", "color_depth", "underexposure"]
+intensities = "all"
+seeds = [0]

@@ -253,3 +253,31 @@ cannot yet produce (risk score, second reader, cloud logs) is labelled illustrat
 It lives outside `src/` and `demo/` so the harness stays the thing that is tested and the mock-up
 stays the thing that is promised. Voice is macOS `say` so the whole video regenerates from one
 `make concept-video` with no accounts or paid services.
+
+## D-23 (2026-11-24): color and camera attacks from the sponsor-user interview
+
+The interview with the sponsor's end users asked for tint and color depth, exposure, fonts and
+skew. Fonts and skew already existed (`font_swap`, `skew`); over-exposure is `brightness`. Three
+attacks were added in `perturb/color.py`, each a pure image function with five levels. None
+changes an existing perturbation, level or seed stream, so every earlier result reproduces
+unchanged, and they run from their own `configs/sweep_color.toml`.
+
+| name | family | parameter | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|---|
+| tint | color | color amount / ink lift (cast from seed: red, green, blue, amber) | 0.5 / 0.1 | 0.7 / 0.2 | 0.85 / 0.3 | 1.0 / 0.35 | 1.0 / 0.45 |
+| color_depth | color | bits per channel, dithering, paper tone | 2, none, 0.8 | 2, 4x4, 0.8 | 1, 4x4, 0.8 | 1, 4x4, 0.7 | 1, 8x8 dots, 0.8 |
+| underexposure | lighting | stops of light cut (linear light) / sensor noise sigma | 1 / 2 | 1.5 / 3 | 2 / 4 | 2.5 / 5 | 3 / 6 |
+
+*Why these models.* Tesseract reads a gray image, so color only matters through luminance:
+`tint` multiplies the page by a colored light and lifts faded ink toward it. `color_depth`
+models a slightly gray page saved with too few colors, the usual fax or GIF export; dithering
+turns the gray paper into a fine dot pattern. `underexposure` cuts light in linear light (how a
+camera sensor works) and adds a little sensor noise, a phone photo in a dim room.
+*Readability.* Every top level was checked by eye on `page_0000` and stays readable. An
+earlier `color_depth` L5 with 12 px dots (`cell` 3) was dropped because it was not. Tests
+require tint to keep at least 40 gray levels between ink and paper.
+*Results* (20 pages, seed 0, Tesseract 5.3.4; `docs/color_attacks.md`): tint never beat OCR at
+any level, even at its faintest readable setting, because Tesseract thresholds each page
+adaptively and a uniform cast leaves the ink-paper order intact. Light dithering beat OCR on
+every page: at `color_depth` L2 Tesseract returned no text at all, treating the dotted page as a
+picture. `underexposure` beat OCR on 75% of pages at L4 and L5.
